@@ -1,0 +1,5 @@
+bin/
+datasets/
+*.o
+*_hist.svg
+__pycache__/
