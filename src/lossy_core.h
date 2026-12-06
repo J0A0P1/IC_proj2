@@ -1,52 +1,216 @@
 #ifndef IC_LOSSY_CORE_H
 #define IC_LOSSY_CORE_H
 
-// lossy_core.h -- STUB (Part III, owner: António). Transform and quantization of the lossy codec.
 //
-// This placeholder only lets the whole lossy pipeline run end to end: there is NO colour
-// conversion and NO DCT here (the "transform" copies the block), and the quantization step
-// is a simple guess. António replaces the bodies, keeping the same function signatures.
+// lossy_core.h -- Parte III (António): conversao de cor, DCT 8x8 e quantizacao do codec com perdas
+//
+// opcoes de compilacao (para as experiencias em tests/parte3/escolha; o valor por omissao e o escolhido):
+//   COR  0 = RGB, 1 = YCbCr
+//   QMAP 0 = -q linear, 1 = -q exponencial
+//
 
 #include "image_io.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <numbers>
 #include <vector>
 
 namespace ic {
 
 using DPlane = std::vector<double>;  // one channel, row-major, rows x cols
 
-/// Image -> planes ready for the DCT (colour conversion; values centred on 0).
-inline std::vector<DPlane> forward_color(const Image& img) {
-    const size_t n = static_cast<size_t>(img.rows) * img.cols;
-    const double mid = std::ldexp(1.0, img.bpp - 1);
-    std::vector<DPlane> p(static_cast<size_t>(img.channels), DPlane(n));
-    for (size_t i = 0; i < n; ++i)
-        for (int ch = 0; ch < img.channels; ++ch) p[ch][i] = img.px[i * img.channels + ch] - mid;
-    return p;
+#ifndef COR
+#define COR 1
+#endif
+
+//
+// Imagem -> planos prontos para a DCT, com os valores centrados em 0
+//
+// cinzento (1 canal): plano = pixel - meio            (meio = 128 em 8 bits)
+// cor (3 canais), COR = 1: RGB -> YCbCr (JPEG, slides 16-18)
+//   Y  =  0.299    R + 0.587    G + 0.114    B   (brilho; depois tira-se o meio)
+//   Cb = -0.168736 R - 0.331264 G + 0.5      B   (azul - brilho; ja fica a volta de 0)
+//   Cr =  0.5      R - 0.418688 G - 0.081312 B   (vermelho - brilho; ja fica a volta de 0)
+// cor, COR = 0: cada canal R, G, B tal como esta (so tira o meio)
+//
+inline std::vector<DPlane> forward_color(const Image& img)
+{
+  size_t n = (size_t)img.rows * (size_t)img.cols;   // numero de pixeis
+  double meio = std::ldexp(1.0,img.bpp - 1);        // 2^(bpp-1)
+  std::vector<DPlane> p((size_t)img.channels,DPlane(n));
+  for(size_t i = 0;i < n;i++)
+  {
+    if(img.channels == 3 && COR == 1)
+    {
+      double r = img.px[3 * i + 0];
+      double g = img.px[3 * i + 1];
+      double b = img.px[3 * i + 2];
+      p[0][i] =  0.299    * r + 0.587    * g + 0.114    * b - meio; // Y
+      p[1][i] = -0.168736 * r - 0.331264 * g + 0.5      * b;        // Cb
+      p[2][i] =  0.5      * r - 0.418688 * g - 0.081312 * b;        // Cr
+    }
+    else
+    {
+      for(int ch = 0;ch < img.channels;ch++)
+        p[ch][i] = img.px[i * img.channels + ch] - meio;
+    }
+  }
+  return p;
 }
 
-/// Planes -> image pixels (inverse colour conversion, rounding and clamping to [0, maxval]).
-inline void inverse_color(const std::vector<DPlane>& p, Image& img) {
-    const size_t n = static_cast<size_t>(img.rows) * img.cols;
-    const double mid = std::ldexp(1.0, img.bpp - 1);
-    img.px.resize(img.samples());
-    for (size_t i = 0; i < n; ++i)
-        for (int ch = 0; ch < img.channels; ++ch) {
-            const double v = std::round(p[ch][i] + mid);
-            img.px[i * img.channels + ch] = static_cast<uint16_t>(std::clamp(v, 0.0, static_cast<double>(img.maxval)));
-        }
+//
+// Planos -> pixeis da imagem: o contrario do forward_color, arredondar e cortar para [0, maxval]
+//   R = Y + 1.402    Cr
+//   G = Y - 0.344136 Cb - 0.714136 Cr
+//   B = Y + 1.772    Cb
+//
+inline void inverse_color(const std::vector<DPlane>& p,Image& img)
+{
+  size_t n = (size_t)img.rows * (size_t)img.cols;
+  double meio = std::ldexp(1.0,img.bpp - 1);
+  double maximo = (double)img.maxval;
+  img.px.resize(img.samples());
+  for(size_t i = 0;i < n;i++)
+  {
+    double v[3];
+    if(img.channels == 3 && COR == 1)
+    {
+      double y = p[0][i] + meio;
+      double cb = p[1][i];
+      double cr = p[2][i];
+      v[0] = y + 1.402    * cr;               // R
+      v[1] = y - 0.344136 * cb - 0.714136 * cr; // G
+      v[2] = y + 1.772    * cb;               // B
+    }
+    else
+    {
+      for(int ch = 0;ch < img.channels;ch++)
+        v[ch] = p[ch][i] + meio;
+    }
+    for(int ch = 0;ch < img.channels;ch++)
+      img.px[i * img.channels + ch] = (uint16_t)std::clamp(std::round(v[ch]),0.0,maximo);
+  }
 }
 
-/// 8x8 forward and inverse DCT (raster order). STUB: identity.
-inline void dct8x8(const double in[64], double out[64]) { for (int i = 0; i < 64; ++i) out[i] = in[i]; }
-inline void idct8x8(const double in[64], double out[64]) { for (int i = 0; i < 64; ++i) out[i] = in[i]; }
+//
+// DCT 1D de 8 valores (notas de IC, eq. 1.81)
+// X[k] = quanto os 8 pixeis se parecem com o padrao k (0 = liso, 7 = muda muito rapido)
+//
+inline void dct1d(const double x[8],double X[8])
+{
+  double pi = std::numbers::pi; // pi com a precisao maxima
+  for(int k = 0;k < 8;k++)
+  { // para cada padrao k
+    double soma = 0.0;
+    for(int n = 0;n < 8;n++)
+    { // percorre os 8 pixeis
+      double angulo = pi * (double)k * (double)(2 * n + 1) / 16.0;
+      soma += x[n] * std::cos(angulo);
+    }
+    double escala = std::sqrt(2.0 / 8.0);
+    if(k == 0)
+      escala = escala / std::sqrt(2.0); // correcao alfa(0) do padrao liso
+    X[k] = escala * soma;
+  }
+}
 
-/// Quantization step for quality 1..100 (higher quality -> smaller step).
-inline double quality_to_step(int quality, int bpp) {
-    return std::ldexp(1.0, bpp - 8) * (101 - quality) / 4.0;
+//
+// DCT 1D inversa (notas de IC, eq. 1.82)
+// volta a construir os 8 pixeis: cada pixel = soma dos 8 padroes, cada um pesado pelo seu coeficiente X[k]
+//
+inline void idct1d(const double X[8],double x[8])
+{
+  double pi = std::numbers::pi;
+  for(int n = 0;n < 8;n++)
+  { // para cada pixel n
+    double soma = 0.0;
+    for(int k = 0;k < 8;k++)
+    { // junta a parte do padrao k
+      double alfa = 1.0;
+      if(k == 0)
+        alfa = 1.0 / std::sqrt(2.0);
+      double angulo = pi * (double)k * (double)(2 * n + 1) / 16.0;
+      soma += alfa * X[k] * std::cos(angulo);
+    }
+    x[n] = std::sqrt(2.0 / 8.0) * soma;
+  }
+}
+
+//
+// DCT 2D de um bloco 8x8 (in e out guardados linha a linha: posicao = linha * 8 + coluna)
+// a DCT 2D e separavel: 1) DCT 1D em cada uma das 8 linhas, 2) DCT 1D em cada uma das 8 colunas
+//
+inline void dct8x8(const double in[64],double out[64])
+{
+  double tmp[64];   // resultado depois das linhas
+  double a[8],b[8]; // 8 valores de entrada e de saida da DCT 1D
+  for(int lin = 0;lin < 8;lin++)
+  { // 1) cada linha
+    for(int col = 0;col < 8;col++)
+      a[col] = in[lin * 8 + col];
+    dct1d(a,b);
+    for(int col = 0;col < 8;col++)
+      tmp[lin * 8 + col] = b[col];
+  }
+  for(int col = 0;col < 8;col++)
+  { // 2) cada coluna
+    for(int lin = 0;lin < 8;lin++)
+      a[lin] = tmp[lin * 8 + col];
+    dct1d(a,b);
+    for(int lin = 0;lin < 8;lin++)
+      out[lin * 8 + col] = b[lin];
+  }
+}
+
+//
+// DCT 2D inversa: o mesmo, mas com a idct1d
+//
+inline void idct8x8(const double in[64],double out[64])
+{
+  double tmp[64];
+  double a[8],b[8];
+  for(int lin = 0;lin < 8;lin++)
+  { // 1) cada linha
+    for(int col = 0;col < 8;col++)
+      a[col] = in[lin * 8 + col];
+    idct1d(a,b);
+    for(int col = 0;col < 8;col++)
+      tmp[lin * 8 + col] = b[col];
+  }
+  for(int col = 0;col < 8;col++)
+  { // 2) cada coluna
+    for(int lin = 0;lin < 8;lin++)
+      a[lin] = tmp[lin * 8 + col];
+    idct1d(a,b);
+    for(int lin = 0;lin < 8;lin++)
+      out[lin * 8 + col] = b[lin];
+  }
+}
+
+//
+// Passo de quantizacao (delta) a partir da qualidade -q (1..100): -q maior -> delta menor
+//
+// QMAP escolhe a formula (experiencia em tests/parte3/escolha/exp_qmap.sh):
+//   0 = linear (a formula provisoria): delta = (101 - q) / 4  -> vai de 25 (q=1) a 0.25 (q=100)
+//   1 = exponencial: delta = 2^(7 - 8 * (q - 1) / 99)          -> vai de 128 (q=1) a 0.5 (q=100)
+//       cada ~12 pontos de q o delta passa a metade, o que da ~+6 dB de PSNR
+// para imagens de 16 bits o delta e multiplicado por 2^(16-8) = 256 (os valores sao 256 vezes maiores)
+//
+#ifndef QMAP
+#define QMAP 1
+#endif
+
+inline double quality_to_step(int quality,int bpp)
+{
+  double escala = std::ldexp(1.0,bpp - 8); // 1 para 8 bits, 256 para 16 bits
+  double delta;
+  if(QMAP == 0)
+    delta = (101.0 - (double)quality) / 4.0;
+  else
+    delta = std::pow(2.0,7.0 - 8.0 * (double)(quality - 1) / 99.0);
+  return escala * delta;
 }
 
 inline int32_t quantize(double coef, double step) { return static_cast<int32_t>(std::lround(coef / step)); }
