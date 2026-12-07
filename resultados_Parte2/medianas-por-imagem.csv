@@ -1,0 +1,277 @@
+dataset,image,codec,bytes,bpp,encode_s,decode_s,encode_peak_kib,decode_peak_kib
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,ours,163167,4.979462,0.07,0.01,5508.0,4960.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,ours,67794,3.512620,0.03,0.0,4352.0,4000.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,ours,407064,4.318981,0.18,0.02,10508.0,9036.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,ours,144504,4.409912,0.06,0.01,5448.0,4800.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,ours,715304,5.241090,0.29,0.04,14060.0,11852.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,ours,1123770,3.658105,0.56,0.08,27780.0,22924.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,ours,92726,2.414740,0.04,0.0,5952.0,5120.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,png,232300,7.089233,0.06,0.05,58048.0,52592.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,png,92351,4.784995,0.05,0.05,57784.0,52160.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,png,590157,6.261613,0.08,0.06,59348.0,54164.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,png,223786,6.829407,0.06,0.05,58368.0,52584.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,png,898989,6.586965,0.09,0.06,60328.0,55608.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,png,1739953,5.663910,0.17,0.08,64112.0,60484.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,png,87005,2.265755,0.06,0.05,58076.0,52240.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,jpeg-ls,155100,4.733276,0.06,0.07,53388.0,52492.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,jpeg-ls,66651,3.453397,0.05,0.05,52400.0,52464.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,jpeg-ls,395963,4.201199,0.09,0.12,55856.0,53796.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,jpeg-ls,138836,4.236938,0.06,0.07,53068.0,52536.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,jpeg-ls,712607,5.221329,0.1,0.15,57988.0,54544.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,jpeg-ls,1109651,3.612145,0.16,0.24,65068.0,58976.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,jpeg-ls,66201,1.723984,0.05,0.05,53144.0,52208.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,jpeg-xl,147171,4.491302,0.1,0.01,21324.0,13848.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,jpeg-xl,61730,3.198425,0.05,0.01,17008.0,12736.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,jpeg-xl,383676,4.070833,0.04,0.01,39348.0,22912.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,jpeg-xl,135409,4.132355,0.09,0.01,21408.0,13700.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,jpeg-xl,710343,5.204741,0.09,0.02,56152.0,30816.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,jpeg-xl,1061386,3.455033,0.09,0.02,93996.0,35132.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,jpeg-xl,59284,1.543854,0.07,0.01,24748.0,15296.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,zstd,243972,7.445435,0.0,0.0,3360.0,2720.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,zstd,93425,4.840642,0.0,0.0,3040.0,2560.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,zstd,612098,6.494408,0.0,0.0,3840.0,3200.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,zstd,241531,7.370941,0.0,0.0,3360.0,2720.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,zstd,932848,6.835053,0.0,0.0,5280.0,3360.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,zstd,1792473,5.834873,0.02,0.0,7360.0,4480.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,zstd,89227,2.323620,0.0,0.0,3360.0,2560.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,xz,200584,6.121338,0.05,0.01,21120.0,2240.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,xz,76580,3.967850,0.04,0.0,20000.0,2240.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,xz,467164,4.956647,0.15,0.02,25600.0,2560.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,xz,180192,5.499023,0.05,0.01,21120.0,2240.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,xz,777096,5.693845,0.2,0.04,28320.0,2880.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,xz,1429300,4.652669,0.77,0.07,40480.0,4160.0
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,xz,71524,1.862604,0.05,0.0,21440.0,2240.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,ours,379270,11.574402,0.17,0.02,9256.0,7688.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,ours,607687,14.295911,0.26,0.04,11312.0,9300.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,ours,658344,14.534785,0.25,0.03,12544.0,9684.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,ours,590580,18.023071,0.19,0.02,9868.0,7896.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,ours,1359164,15.149396,0.55,0.08,22308.0,16692.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,ours,526125,16.056061,0.19,0.02,9864.0,7832.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,ours,447672,13.661865,0.19,0.02,9260.0,7604.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,ours,103709,12.659790,0.04,0.0,4296.0,3932.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,ours,450529,13.749054,0.18,0.02,9256.0,7756.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,ours,464824,9.456868,0.24,0.04,12648.0,10108.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,ours,496483,15.151459,0.18,0.02,9676.0,7732.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,ours,533743,10.859029,0.26,0.04,12188.0,10172.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,png,578894,17.666443,0.08,0.06,59376.0,54460.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,png,941272,22.143539,0.08,0.06,60444.0,55520.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,png,354780,7.832761,0.1,0.06,59960.0,55072.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,png,755528,23.056885,0.07,0.05,59788.0,54404.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,png,1574533,17.549923,0.14,0.08,63328.0,59668.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,png,719414,21.954773,0.07,0.05,59836.0,54628.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,png,601808,18.365723,0.08,0.06,59912.0,54608.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,png,153705,18.762817,0.06,0.04,58064.0,51964.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,png,736988,22.491089,0.07,0.06,59688.0,54764.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,png,850477,17.302999,0.09,0.06,60824.0,55600.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,png,733611,22.388031,0.07,0.06,59672.0,54424.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,png,1009436,20.537028,0.09,0.06,60964.0,55932.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,jpeg-ls,387964,11.839722,0.1,0.12,56376.0,53972.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,jpeg-ls,594171,13.977945,0.1,0.14,57404.0,54708.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,jpeg-ls,781378,17.251105,0.1,0.15,57972.0,54756.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,jpeg-ls,606701,18.515045,0.09,0.13,56544.0,54312.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,jpeg-ls,1183375,13.190031,0.15,0.21,63968.0,59692.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,jpeg-ls,514367,15.697235,0.09,0.12,56524.0,54108.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,jpeg-ls,379261,11.574127,0.08,0.11,56176.0,53180.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,jpeg-ls,102565,12.520142,0.05,0.06,53116.0,51908.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,jpeg-ls,445799,13.604706,0.09,0.12,56532.0,54036.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,jpeg-ls,555012,11.291748,0.1,0.15,58236.0,54760.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,jpeg-ls,467448,14.265381,0.09,0.11,56156.0,53580.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,jpeg-ls,616536,12.543457,0.1,0.15,58680.0,55068.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,jpeg-xl,356590,10.882263,0.28,0.02,42192.0,16140.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,jpeg-xl,566600,13.329334,0.4,0.02,61516.0,19132.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,jpeg-xl,261085,5.764182,0.24,0.01,36628.0,20728.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,jpeg-xl,579840,17.695312,0.3,0.02,45820.0,16572.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,jpeg-xl,1144064,12.751867,0.18,0.03,85592.0,37476.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,jpeg-xl,505171,15.416595,0.33,0.03,42916.0,16252.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,jpeg-xl,371755,11.345062,0.27,0.02,46884.0,19620.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,jpeg-xl,99111,12.098511,0.09,0.02,16540.0,11292.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,jpeg-xl,424945,12.968292,0.29,0.02,45424.0,19780.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,jpeg-xl,412840,8.399251,0.39,0.02,50852.0,20260.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,jpeg-xl,457707,13.968109,0.3,0.02,44612.0,16256.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,jpeg-xl,473669,9.636820,0.44,0.02,68852.0,20576.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,zstd,592936,18.094971,0.0,0.0,4000.0,3200.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,zstd,955666,22.482159,0.0,0.0,4160.0,3520.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,zstd,364452,8.046297,0.0,0.0,4960.0,3360.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,zstd,760739,23.215912,0.0,0.0,4000.0,3200.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,zstd,1630245,18.170895,0.01,0.0,7040.0,4480.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,zstd,734654,22.419861,0.0,0.0,4000.0,3200.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,zstd,610800,18.640137,0.0,0.0,3840.0,3200.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,zstd,156652,19.122559,0.0,0.0,3200.0,2560.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,zstd,753996,23.010132,0.0,0.0,4000.0,3200.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,zstd,880783,17.919576,0.01,0.0,5440.0,3520.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,zstd,742620,22.662964,0.0,0.0,3840.0,3040.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,zstd,1046531,21.291728,0.0,0.0,5440.0,3520.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,xz,489352,14.933838,0.16,0.02,25760.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,xz,805672,18.953532,0.19,0.04,27840.0,2880.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,xz,278044,6.138599,0.25,0.01,28480.0,3040.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,xz,695228,21.216675,0.13,0.04,25760.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,xz,1334628,14.875915,0.5,0.07,37760.0,4000.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,xz,628264,19.173096,0.15,0.03,25760.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,xz,511356,15.605347,0.16,0.03,25760.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,xz,132524,16.177246,0.04,0.0,20480.0,2080.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,xz,634584,19.365967,0.14,0.03,25600.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,xz,715904,14.565104,0.24,0.03,29280.0,3040.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,xz,648556,19.792358,0.14,0.03,25760.0,2720.0
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,xz,863792,17.573893,0.23,0.04,29120.0,3200.0
+Kodak,work/kodak/01.256.ppm,ours,644421,13.110779,0.27,0.03,12332.0,10164.0
+Kodak,work/kodak/02.256.ppm,ours,558204,11.356689,0.26,0.03,12232.0,10200.0
+Kodak,work/kodak/03.256.ppm,ours,489234,9.953491,0.23,0.03,12672.0,10064.0
+Kodak,work/kodak/04.256.ppm,ours,591601,12.036153,0.26,0.04,12316.0,10232.0
+Kodak,work/kodak/05.256.ppm,ours,692054,14.079875,0.29,0.04,12588.0,10284.0
+Kodak,work/kodak/06.256.ppm,ours,598566,12.177856,0.25,0.03,12900.0,10176.0
+Kodak,work/kodak/07.256.ppm,ours,527781,10.737732,0.24,0.03,12100.0,10064.0
+Kodak,work/kodak/08.256.ppm,ours,707535,14.394836,0.28,0.04,12540.0,10232.0
+Kodak,work/kodak/09.256.ppm,ours,538684,10.959554,0.26,0.03,12236.0,10176.0
+Kodak,work/kodak/10.256.ppm,ours,564137,11.477397,0.26,0.03,12248.0,10160.0
+Kodak,work/kodak/11.256.ppm,ours,579129,11.782410,0.25,0.03,12296.0,10148.0
+Kodak,work/kodak/12.256.ppm,ours,536729,10.919779,0.25,0.03,12696.0,10176.0
+Kodak,work/kodak/13.256.ppm,ours,735494,14.963664,0.28,0.04,12540.0,10368.0
+Kodak,work/kodak/14.256.ppm,ours,653879,13.303202,0.28,0.04,12380.0,10248.0
+Kodak,work/kodak/15.256.ppm,ours,561249,11.418640,0.25,0.03,12900.0,10192.0
+Kodak,work/kodak/16.256.ppm,ours,535723,10.899312,0.25,0.03,12804.0,10020.0
+Kodak,work/kodak/17.256.ppm,ours,559699,11.387105,0.26,0.03,12284.0,10196.0
+Kodak,work/kodak/18.256.ppm,ours,686196,13.960693,0.29,0.04,12636.0,10264.0
+Kodak,work/kodak/19.256.ppm,ours,602512,12.258138,0.27,0.03,12388.0,10172.0
+Kodak,work/kodak/20.256.ppm,ours,516049,10.499044,0.23,0.03,12684.0,10156.0
+Kodak,work/kodak/21.256.ppm,ours,602462,12.257121,0.26,0.04,12948.0,10240.0
+Kodak,work/kodak/22.256.ppm,ours,655568,13.337565,0.27,0.04,12372.0,10236.0
+Kodak,work/kodak/23.256.ppm,ours,562293,11.439880,0.24,0.03,12736.0,10068.0
+Kodak,work/kodak/01.256.ppm,png,389071,7.915670,0.11,0.05,60640.0,55380.0
+Kodak,work/kodak/02.256.ppm,png,366978,7.466187,0.12,0.06,59996.0,55640.0
+Kodak,work/kodak/03.256.ppm,png,182366,3.710246,0.08,0.05,60064.0,55344.0
+Kodak,work/kodak/04.256.ppm,png,273586,5.566121,0.09,0.06,60092.0,55468.0
+Kodak,work/kodak/05.256.ppm,png,344725,7.013448,0.1,0.06,60348.0,55428.0
+Kodak,work/kodak/06.256.ppm,png,309072,6.288086,0.1,0.05,59896.0,55484.0
+Kodak,work/kodak/07.256.ppm,png,245908,5.003011,0.09,0.05,60148.0,55012.0
+Kodak,work/kodak/08.256.ppm,png,393665,8.009135,0.11,0.06,60376.0,55432.0
+Kodak,work/kodak/09.256.ppm,png,300011,6.103739,0.1,0.05,60192.0,55440.0
+Kodak,work/kodak/10.256.ppm,png,311585,6.339213,0.1,0.05,59904.0,55416.0
+Kodak,work/kodak/11.256.ppm,png,291472,5.930013,0.1,0.05,60280.0,55232.0
+Kodak,work/kodak/12.256.ppm,png,243799,4.960103,0.09,0.05,60160.0,55164.0
+Kodak,work/kodak/13.256.ppm,png,415448,8.452311,0.11,0.05,60296.0,55512.0
+Kodak,work/kodak/14.256.ppm,png,317497,6.459493,0.09,0.05,60300.0,55576.0
+Kodak,work/kodak/15.256.ppm,png,254534,5.178507,0.09,0.06,60424.0,55340.0
+Kodak,work/kodak/16.256.ppm,png,279994,5.696493,0.11,0.05,60332.0,55368.0
+Kodak,work/kodak/17.256.ppm,png,331637,6.747172,0.1,0.06,60384.0,55396.0
+Kodak,work/kodak/18.256.ppm,png,367320,7.473145,0.1,0.06,60064.0,55468.0
+Kodak,work/kodak/19.256.ppm,png,330423,6.722473,0.09,0.06,59904.0,55304.0
+Kodak,work/kodak/20.256.ppm,png,238864,4.859701,0.1,0.05,60164.0,55384.0
+Kodak,work/kodak/21.256.ppm,png,299403,6.091370,0.1,0.06,60272.0,55384.0
+Kodak,work/kodak/22.256.ppm,png,322409,6.559428,0.1,0.06,60064.0,55392.0
+Kodak,work/kodak/23.256.ppm,png,194071,3.948385,0.09,0.05,59928.0,55124.0
+Kodak,work/kodak/01.256.ppm,jpeg-ls,772211,15.710673,0.11,0.15,58572.0,54908.0
+Kodak,work/kodak/02.256.ppm,jpeg-ls,596771,12.141337,0.09,0.14,58564.0,54800.0
+Kodak,work/kodak/03.256.ppm,jpeg-ls,463302,9.425903,0.08,0.11,58516.0,54412.0
+Kodak,work/kodak/04.256.ppm,jpeg-ls,610590,12.422485,0.09,0.13,58420.0,55024.0
+Kodak,work/kodak/05.256.ppm,jpeg-ls,763400,15.531413,0.1,0.15,58632.0,55012.0
+Kodak,work/kodak/06.256.ppm,jpeg-ls,658313,13.393412,0.1,0.14,58696.0,55024.0
+Kodak,work/kodak/07.256.ppm,jpeg-ls,531395,10.811259,0.09,0.13,58380.0,54800.0
+Kodak,work/kodak/08.256.ppm,jpeg-ls,786327,15.997864,0.1,0.15,58652.0,54952.0
+Kodak,work/kodak/09.256.ppm,jpeg-ls,579189,11.783630,0.09,0.13,58440.0,54732.0
+Kodak,work/kodak/10.256.ppm,jpeg-ls,590590,12.015584,0.1,0.14,58508.0,54796.0
+Kodak,work/kodak/11.256.ppm,jpeg-ls,633909,12.896912,0.1,0.14,58056.0,54824.0
+Kodak,work/kodak/12.256.ppm,jpeg-ls,550395,11.197815,0.09,0.13,58312.0,54432.0
+Kodak,work/kodak/13.256.ppm,jpeg-ls,871424,17.729167,0.1,0.15,58744.0,55260.0
+Kodak,work/kodak/14.256.ppm,jpeg-ls,719525,14.638774,0.1,0.14,58676.0,55192.0
+Kodak,work/kodak/15.256.ppm,jpeg-ls,544824,11.084473,0.09,0.13,58112.0,54540.0
+Kodak,work/kodak/16.256.ppm,jpeg-ls,589424,11.991862,0.1,0.13,58428.0,54640.0
+Kodak,work/kodak/17.256.ppm,jpeg-ls,613002,12.471558,0.1,0.14,58604.0,54900.0
+Kodak,work/kodak/18.256.ppm,jpeg-ls,753810,15.336304,0.1,0.15,58772.0,54964.0
+Kodak,work/kodak/19.256.ppm,jpeg-ls,663282,13.494507,0.1,0.15,58736.0,54972.0
+Kodak,work/kodak/20.256.ppm,jpeg-ls,441948,8.991455,0.08,0.11,58360.0,54472.0
+Kodak,work/kodak/21.256.ppm,jpeg-ls,667703,13.584452,0.1,0.14,58412.0,54848.0
+Kodak,work/kodak/22.256.ppm,jpeg-ls,677346,13.780640,0.1,0.14,58596.0,54740.0
+Kodak,work/kodak/23.256.ppm,jpeg-ls,473429,9.631938,0.09,0.11,58120.0,54824.0
+Kodak,work/kodak/01.256.ppm,jpeg-xl,273781,5.570089,0.23,0.01,38860.0,21164.0
+Kodak,work/kodak/02.256.ppm,jpeg-xl,255375,5.195618,0.24,0.01,38916.0,21272.0
+Kodak,work/kodak/03.256.ppm,jpeg-xl,120743,2.456523,0.17,0.01,35428.0,20892.0
+Kodak,work/kodak/04.256.ppm,jpeg-xl,195275,3.972880,0.22,0.01,38556.0,21056.0
+Kodak,work/kodak/05.256.ppm,jpeg-xl,245394,4.992554,0.24,0.01,38240.0,21220.0
+Kodak,work/kodak/06.256.ppm,jpeg-xl,220840,4.493001,0.21,0.01,38664.0,20928.0
+Kodak,work/kodak/07.256.ppm,jpeg-xl,158945,3.233744,0.19,0.01,36296.0,21696.0
+Kodak,work/kodak/08.256.ppm,jpeg-xl,246847,5.022115,0.25,0.01,38460.0,20952.0
+Kodak,work/kodak/09.256.ppm,jpeg-xl,178200,3.625488,0.2,0.01,38748.0,20892.0
+Kodak,work/kodak/10.256.ppm,jpeg-xl,190365,3.872986,0.22,0.01,38388.0,21212.0
+Kodak,work/kodak/11.256.ppm,jpeg-xl,219686,4.469523,0.23,0.01,38600.0,21220.0
+Kodak,work/kodak/12.256.ppm,jpeg-xl,161110,3.277791,0.19,0.01,36828.0,21216.0
+Kodak,work/kodak/13.256.ppm,jpeg-xl,306291,6.231506,0.24,0.01,38552.0,20892.0
+Kodak,work/kodak/14.256.ppm,jpeg-xl,232384,4.727865,0.23,0.01,38308.0,21380.0
+Kodak,work/kodak/15.256.ppm,jpeg-xl,162656,3.309245,0.19,0.01,36328.0,20756.0
+Kodak,work/kodak/16.256.ppm,jpeg-xl,199175,4.052226,0.2,0.01,37504.0,20916.0
+Kodak,work/kodak/17.256.ppm,jpeg-xl,194305,3.953145,0.19,0.01,34972.0,21040.0
+Kodak,work/kodak/18.256.ppm,jpeg-xl,259531,5.280172,0.23,0.01,31012.0,21380.0
+Kodak,work/kodak/19.256.ppm,jpeg-xl,208453,4.240987,0.22,0.01,38504.0,20896.0
+Kodak,work/kodak/20.256.ppm,jpeg-xl,153394,3.120809,0.18,0.01,35428.0,20896.0
+Kodak,work/kodak/21.256.ppm,jpeg-xl,226458,4.607300,0.22,0.01,39144.0,21388.0
+Kodak,work/kodak/22.256.ppm,jpeg-xl,220600,4.488118,0.23,0.01,38804.0,21376.0
+Kodak,work/kodak/23.256.ppm,jpeg-xl,119322,2.427612,0.18,0.01,35384.0,20892.0
+Kodak,work/kodak/01.256.ppm,zstd,393010,7.995809,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/02.256.ppm,zstd,379040,7.711589,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/03.256.ppm,zstd,211977,4.312683,0.0,0.0,4480.0,3360.0
+Kodak,work/kodak/04.256.ppm,zstd,288792,5.875488,0.0,0.0,4800.0,3200.0
+Kodak,work/kodak/05.256.ppm,zstd,347984,7.079753,0.0,0.0,4960.0,3360.0
+Kodak,work/kodak/06.256.ppm,zstd,318485,6.479594,0.0,0.0,4640.0,3200.0
+Kodak,work/kodak/07.256.ppm,zstd,266620,5.424398,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/08.256.ppm,zstd,403347,8.206116,0.0,0.0,4960.0,3200.0
+Kodak,work/kodak/09.256.ppm,zstd,316612,6.441488,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/10.256.ppm,zstd,324796,6.607992,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/11.256.ppm,zstd,302577,6.155945,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/12.256.ppm,zstd,267360,5.439453,0.0,0.0,4800.0,3200.0
+Kodak,work/kodak/13.256.ppm,zstd,415520,8.453776,0.01,0.0,4960.0,3360.0
+Kodak,work/kodak/14.256.ppm,zstd,325059,6.613342,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/15.256.ppm,zstd,271231,5.518209,0.0,0.0,4800.0,3200.0
+Kodak,work/kodak/16.256.ppm,zstd,299974,6.102987,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/17.256.ppm,zstd,345628,7.031820,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/18.256.ppm,zstd,369945,7.526550,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/19.256.ppm,zstd,341005,6.937764,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/20.256.ppm,zstd,259162,5.272664,0.0,0.0,4800.0,3200.0
+Kodak,work/kodak/21.256.ppm,zstd,312796,6.363851,0.0,0.0,4640.0,3200.0
+Kodak,work/kodak/22.256.ppm,zstd,330500,6.724040,0.0,0.0,4800.0,3360.0
+Kodak,work/kodak/23.256.ppm,zstd,224965,4.576925,0.0,0.0,4640.0,3360.0
+Kodak,work/kodak/01.256.ppm,xz,302432,6.152995,0.28,0.01,29280.0,3040.0
+Kodak,work/kodak/02.256.ppm,xz,280940,5.715739,0.39,0.01,29120.0,3200.0
+Kodak,work/kodak/03.256.ppm,xz,140480,2.858073,0.31,0.0,28960.0,3040.0
+Kodak,work/kodak/04.256.ppm,xz,208264,4.237142,0.31,0.01,29120.0,3040.0
+Kodak,work/kodak/05.256.ppm,xz,267948,5.451416,0.29,0.01,29280.0,3040.0
+Kodak,work/kodak/06.256.ppm,xz,237720,4.836426,0.29,0.01,29280.0,3200.0
+Kodak,work/kodak/07.256.ppm,xz,185644,3.776937,0.32,0.01,29280.0,3200.0
+Kodak,work/kodak/08.256.ppm,xz,300244,6.108480,0.28,0.01,29120.0,3200.0
+Kodak,work/kodak/09.256.ppm,xz,227844,4.635498,0.34,0.01,29280.0,3200.0
+Kodak,work/kodak/10.256.ppm,xz,234552,4.771973,0.33,0.01,29280.0,3040.0
+Kodak,work/kodak/11.256.ppm,xz,222760,4.532064,0.3,0.01,29280.0,3040.0
+Kodak,work/kodak/12.256.ppm,xz,184452,3.752686,0.32,0.01,29280.0,3200.0
+Kodak,work/kodak/13.256.ppm,xz,326844,6.649658,0.26,0.01,29440.0,3040.0
+Kodak,work/kodak/14.256.ppm,xz,243876,4.961670,0.3,0.01,29280.0,3040.0
+Kodak,work/kodak/15.256.ppm,xz,193412,3.934977,0.3,0.01,29280.0,3040.0
+Kodak,work/kodak/16.256.ppm,xz,216220,4.399007,0.3,0.01,29120.0,3040.0
+Kodak,work/kodak/17.256.ppm,xz,255508,5.198324,0.32,0.01,29280.0,3200.0
+Kodak,work/kodak/18.256.ppm,xz,277972,5.655355,0.31,0.01,29280.0,3040.0
+Kodak,work/kodak/19.256.ppm,xz,252308,5.133219,0.32,0.01,29280.0,3040.0
+Kodak,work/kodak/20.256.ppm,xz,184240,3.748372,0.33,0.01,29120.0,3040.0
+Kodak,work/kodak/21.256.ppm,xz,232048,4.721029,0.3,0.01,29440.0,3040.0
+Kodak,work/kodak/22.256.ppm,xz,245700,4.998779,0.3,0.01,29280.0,3040.0
+Kodak,work/kodak/23.256.ppm,xz,146336,2.977214,0.31,0.0,28800.0,3040.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,ours,6495945,12.402143,1.19,0.17,56420.0,41792.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,ours,7363068,6.511092,2.15,0.33,117056.0,80440.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,ours,839525,5.316074,0.3,0.04,16660.0,13452.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,ours,728563,4.613436,0.29,0.04,16424.0,13288.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,png,7434996,14.194992,0.35,0.16,98476.0,83604.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,png,9868307,8.726451,1.3,0.25,139824.0,115248.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,png,1123615,7.115000,0.24,0.08,66464.0,60184.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,png,939401,5.948513,0.27,0.07,66288.0,60088.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,jpeg-ls,6627433,12.653182,0.23,0.36,91660.0,91036.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,jpeg-ls,7317737,6.471006,0.44,0.72,131892.0,130656.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,jpeg-ls,833990,5.281025,0.1,0.14,60412.0,61884.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,jpeg-ls,728268,4.611568,0.09,0.13,59992.0,62020.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,jpeg-xl,6601735,12.604119,0.2,0.05,157572.0,47992.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,jpeg-xl,7401310,6.544909,0.55,0.08,215928.0,76816.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,jpeg-xl,837468,5.303048,0.07,0.02,65192.0,34740.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,jpeg-xl,709083,4.490084,0.06,0.01,63560.0,34812.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,zstd,7380847,14.091610,0.02,0.01,18720.0,4640.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,zstd,9418147,8.328379,0.11,0.03,29440.0,4320.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,zstd,1139769,7.217291,0.02,0.0,6880.0,4320.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,zstd,896111,5.674390,0.01,0.0,6560.0,4320.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,xz,6967324,13.302106,2.49,0.36,92480.0,10080.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,xz,7968768,7.046706,9.9,0.34,97120.0,10080.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,xz,883312,5.593344,0.85,0.04,40800.0,4320.0
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,xz,750600,4.752979,0.95,0.03,40960.0,4320.0

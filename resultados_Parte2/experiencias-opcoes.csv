@@ -1,0 +1,47 @@
+dataset,image,pixels,default_bytes,noctx_bytes,med_bytes,rgb_bytes
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/barbara.pgm,262144,163167,169196,163167,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/bird.pgm,154401,67794,81017,67794,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/dewey_defeats_truman.pgm,754000,407064,413617,408698,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/lena.pgm,262144,144504,147254,144504,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1280x853.pgm,1091840,715304,742784,728324,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/sample-1920x1280.pgm,2457600,1123770,1150235,1123770,
+PGM 8,/home/francisco/Desktop/IC/Imagens/imgs-pgm8/us000029.7.pgm,307200,92726,103996,92726,
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/airplane.ppm,262144,379270,389949,381209,402195
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/anemone.ppm,340062,607687,645863,607687,613557
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/arial.ppm,362355,658344,663191,683292,799932
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/baboon.ppm,262144,590580,592676,601623,611595
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/bike3.ppm,717739,1359164,1477546,1388165,1290271
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/boat.ppm,262144,526125,534555,541198,526588
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/girl.ppm,262144,447672,462038,455651,401694
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/house.ppm,65536,103709,105384,103709,104909
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/lena.ppm,262144,450529,457376,458645,458889
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/monarch.ppm,393216,464824,481637,464824,582495
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/peppers.ppm,262144,496483,506058,512430,488909
+PPM,/home/francisco/Desktop/IC/Imagens/imgs-ppm/tulips.ppm,393216,533743,558958,533743,636169
+Kodak,work/kodak/01.256.ppm,393216,644421,658300,647461,796470
+Kodak,work/kodak/02.256.ppm,393216,558204,574580,564011,637190
+Kodak,work/kodak/03.256.ppm,393216,489234,529841,504154,548366
+Kodak,work/kodak/04.256.ppm,393216,591601,611927,603803,664621
+Kodak,work/kodak/05.256.ppm,393216,692054,723032,710761,800299
+Kodak,work/kodak/06.256.ppm,393216,598566,614021,605088,700212
+Kodak,work/kodak/07.256.ppm,393216,527781,565093,527781,599881
+Kodak,work/kodak/08.256.ppm,393216,707535,717838,707535,816455
+Kodak,work/kodak/09.256.ppm,393216,538684,556981,551461,629929
+Kodak,work/kodak/10.256.ppm,393216,564137,583489,579059,634796
+Kodak,work/kodak/11.256.ppm,393216,579129,602630,587796,684398
+Kodak,work/kodak/12.256.ppm,393216,536729,556526,545473,611464
+Kodak,work/kodak/13.256.ppm,393216,735494,743788,756281,885522
+Kodak,work/kodak/14.256.ppm,393216,653879,669893,667756,756782
+Kodak,work/kodak/15.256.ppm,393216,561249,604589,575214,607943
+Kodak,work/kodak/16.256.ppm,393216,535723,547115,545311,633825
+Kodak,work/kodak/17.256.ppm,393216,559699,574238,578889,649202
+Kodak,work/kodak/18.256.ppm,393216,686196,697275,707003,773542
+Kodak,work/kodak/19.256.ppm,393216,602512,611854,612791,704481
+Kodak,work/kodak/20.256.ppm,393216,516049,533514,535142,514074
+Kodak,work/kodak/21.256.ppm,393216,602462,612516,619744,706627
+Kodak,work/kodak/22.256.ppm,393216,655568,668038,673172,715524
+Kodak,work/kodak/23.256.ppm,393216,562293,606140,579302,580657
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/ERIS.2024-01-01T06:15:12.592_u16be-1x2046x2048.raw,4190208,6495945,6505702,6605409,
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/int20040906_00421872_img0-u16be-1x4200x2154.raw,9046800,7363068,7491465,7566874,
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/jkt19980403_00032950_img0-u16be-1x1124x1124.raw,1263376,839525,851990,872584,
+RAW 16,/home/francisco/Desktop/IC/Imagens/imgs-raw16/wht19951018_00166581_img0-u16be-1x1124x1124.raw,1263376,728563,760692,758165,
