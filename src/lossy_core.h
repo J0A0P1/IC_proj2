@@ -7,6 +7,7 @@
 // opcoes de compilacao (para as experiencias em tests/parte3/escolha; o valor por omissao e o escolhido):
 //   COR  0 = RGB, 1 = YCbCr
 //   QMAP 0 = -q linear, 1 = -q exponencial
+//   SUB  0 = 4:4:4 (Cb e Cr inteiros), 1 = 4:2:0 (Cb e Cr com metade das linhas e das colunas)
 //
 
 #include "image_io.h"
@@ -92,6 +93,62 @@ inline void inverse_color(const std::vector<DPlane>& p,Image& img)
     for(int ch = 0;ch < img.channels;ch++)
       img.px[i * img.channels + ch] = (uint16_t)std::clamp(std::round(v[ch]),0.0,maximo);
   }
+}
+
+//
+// Subamostragem 4:2:0: o Cb e o Cr ficam com metade das linhas e metade das colunas
+// so faz sentido com YCbCr (COR = 1) e so nos planos de cor (k = 1 e 2); o Y fica inteiro
+//
+// com base nos resultados (exp_sub.sh + compara_rd.py, mesmo bpp) fica SUB = 0: o 4:2:0 so ganha nas taxas mais
+// baixas da lena e do baboon (+0.4 dB) e perde no resto (ate -6.8 dB no airplane a 4 bpp), porque o detalhe da cor
+// deitado fora nunca volta e a PSNR (medida em RGB) fica com um teto
+//
+#ifndef SUB
+#define SUB 0
+#endif
+
+inline bool plano_420(const Image& img,int k)
+{
+  return SUB == 1 && COR == 1 && img.channels == 3 && k > 0;
+}
+
+//
+// Plano rows x cols -> plano (rows+1)/2 x (cols+1)/2: cada valor e a media de um quadrado 2x2
+// se rows ou cols for impar, o ultimo quadrado repete a ultima linha / coluna
+//
+inline DPlane reduz_420(const DPlane& p,int rows,int cols)
+{
+  int h = (rows + 1) / 2;
+  int w = (cols + 1) / 2;
+  DPlane m((size_t)h * (size_t)w);
+  for(int lin = 0;lin < h;lin++)
+  {
+    for(int col = 0;col < w;col++)
+    { // os 4 pixeis do quadrado: linhas l0 e l1, colunas c0 e c1
+      size_t l0 = (size_t)(2 * lin);
+      size_t l1 = (size_t)std::min(2 * lin + 1,rows - 1);
+      size_t c0 = (size_t)(2 * col);
+      size_t c1 = (size_t)std::min(2 * col + 1,cols - 1);
+      double soma = p[l0 * cols + c0] + p[l0 * cols + c1] + p[l1 * cols + c0] + p[l1 * cols + c1];
+      m[(size_t)lin * w + col] = soma / 4.0;
+    }
+  }
+  return m;
+}
+
+//
+// O contrario: plano pequeno -> plano rows x cols, cada valor pequeno e repetido nos 4 pixeis do seu quadrado 2x2
+//
+inline DPlane aumenta_420(const DPlane& m,int rows,int cols)
+{
+  int w = (cols + 1) / 2;
+  DPlane p((size_t)rows * (size_t)cols);
+  for(int lin = 0;lin < rows;lin++)
+  {
+    for(int col = 0;col < cols;col++)
+      p[(size_t)lin * cols + col] = m[(size_t)(lin / 2) * w + col / 2];
+  }
+  return p;
 }
 
 //

@@ -5,12 +5,16 @@
 #   QMAP=1 exponencial: delta = 2^(7 - 8 (q - 1) / 99)
 #
 # usar (no terminal Linux/WSL, na pasta IC_proj2):
-#   bash tests/parte3/escolha/exp_qmap.sh imgs-pgm8/lena.pgm
+#   bash tests/parte3/escolha/exp_qmap.sh                      (usa a lena.pgm de $IMGS)
+#   bash tests/parte3/escolha/exp_qmap.sh outra/imagem.pgm
+#
+# as imagens do eLearning estao em Desktop/ic-trab2-docs (IMGS muda a pasta)
 #
 # compila o codec uma vez para cada formula (em bin/qmap0 e bin/qmap1) e corre a tabela -q -> bpp -> PSNR
 #
 
-img="${1:-imgs-pgm8/lena.pgm}"
+IMGS="${IMGS:-../../../../ic-trab2-docs}"
+img="${1:-$IMGS/imgs-pgm8/lena.pgm}"
 dir="$(dirname "$0")"
 FLAGS="-std=c++20 -O2 -Wall -Wextra -Isrc"
 

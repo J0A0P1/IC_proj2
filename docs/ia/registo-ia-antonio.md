@@ -159,3 +159,109 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
   - a inversa amplifica os erros do Cb e do Cr (×1,402 e ×1,772) quando volta a RGB, e é aí que se mede a PSNR;
   - o peppers, com cores muito saturadas, perde um pouco;
   - comparar codecs tem de ser sempre com o mesmo bpp, não com o mesmo `-q`.
+
+## Claude Code (Claude Opus 5.5) — subamostragem 4:2:0 (`reduz_420`, `aumenta_420` em `src/lossy_core.h`)
+
+- **Problema:** guardar o Cb e o Cr com metade das linhas e metade das colunas (4:2:0), para gastar menos bits na
+  cor.
+- **O que a IA propôs:**
+  - opção `SUB` (0 = 4:4:4, 1 = 4:2:0), que só atua com YCbCr e nos planos de cor;
+  - `reduz_420`: cada valor é a média de um quadrado 2×2; com tamanho ímpar repete a última linha ou coluna;
+  - `aumenta_420`: repete cada valor nos 4 píxeis do seu quadrado;
+  - teste `tests/parte3/correcao/test_420.cpp`.
+- **Como verifiquei** (previ os resultados à mão antes de correr):
+  1. plano 4×4 → 2×2 dá 3, 10, 1 e 40 (as médias dos 4 quadrados), como previsto;
+  2. plano 3×3 (ímpar) → 2×2 dá 3; 4,5; 7,5 e 9;
+  3. com cada quadrado 2×2 liso, reduzir e aumentar devolve o original com erro 0.
+- **Estava certo?** Sim. Uma referência a páginas dos slides no comentário foi retirada, por não estar confirmada.
+- **O que aprendi:**
+  - o 4:2:0 só perde informação onde a cor varia dentro de um quadrado 2×2 (no teste 1, o quadrado 50, 70, 30, 10
+    ficou 40 em todos);
+  - onde a cor é lisa não perde nada.
+
+## Claude Code (Claude Opus 5.5) — 4:2:0 no codec (`src/lossy_codec.h`) e experiência E1 (parte 2)
+
+- **Problema:** ligar o 4:2:0 ao codec e ver se compensa.
+- **O que a IA propôs:**
+  - no codificador, depois do `forward_color`, os planos de cor passam pelo `reduz_420`; o ciclo dos blocos usa as
+    linhas e as colunas de cada plano (antes usava sempre as da imagem);
+  - no descodificador, cada plano é criado com o seu tamanho e, no fim, passa pelo `aumenta_420`;
+  - script `tests/parte3/escolha/exp_sub.sh`, que compila `bin/sub0` e `bin/sub1`.
+- **Como verifiquei** (previsões feitas antes de correr, e todas confirmadas):
+  1. com `SUB=0`, a lena q = 50 dá exatamente o mesmo que antes (122 673 bytes, 37,37 dB);
+  2. com `SUB=1`, a lena PPM gasta menos (68 482 bytes);
+  3. a lena PGM (cinzenta) dá igual com e sem 4:2:0;
+  4. uma imagem 333×211 (tamanho ímpar) codifica e descodifica sem erros;
+  5. `make` sem avisos.
+- **Resultados** (ganho do 4:2:0 com o mesmo bpp, `compara_rd.py bin/sub0 bin/sub1`):
+
+  | imagem | 0,5 bpp | 1 bpp | 2 bpp | 4 bpp | 8 bpp |
+  |---|---|---|---|---|---|
+  | lena | +0,41 dB | +0,01 | −0,41 | −0,95 | — |
+  | peppers | −0,37 | −1,60 | −1,81 | −2,78 | — |
+  | baboon | — | +0,43 | +0,49 | −0,49 | −7,66 |
+  | airplane | −0,19 | −1,76 | −3,74 | −6,76 | — |
+- **Estava certo?** A hipótese inicial ("ganho grande nas taxas baixas") **estava errada**: o ganho só aparece nas
+  taxas mais baixas da lena e do baboon, e é pequeno.
+- **Decisão:** **sem 4:2:0** (`SUB=0` por omissão). O código fica, para mostrar a experiência.
+- **O que aprendi:**
+  - o 4:2:0 deita fora detalhe da cor que nunca mais volta, e a PSNR em RGB fica com um teto (o baboon não passa dos
+    ~29,5 dB);
+  - o 4:2:0 é uma escolha para o **olho**, não para a PSNR;
+  - com o mesmo Δ, o Cb e o Cr inteiros já custam poucos bits, por isso a poupança é pequena.
+
+## Claude Code (Claude Opus 5.5) — justificar a codificação de entropia (`src/lossy_entropy.h`)
+
+- **Problema:** a codificação de entropia (zigzag, `last`, DC por diferença, bandas) só estava justificada por
+  argumento, e o enunciado pede que todas as decisões sejam justificadas experimentalmente.
+- **O que a IA propôs:**
+  - opções de compilação `ZIGZAG`, `LAST`, `DCDIF` e `BANDAS`, para desligar cada peça;
+  - script `tests/parte3/escolha/exp_entropia.sh`.
+  - Como a entropia não perde nada, com o mesmo `-q` a imagem é igual e basta comparar os bytes. O script confirma
+    que as imagens descodificadas são iguais.
+- **Base na matéria:**
+  - slide 35: o DC é previsto a partir do bloco anterior;
+  - slide 40: o zigzag agrupa os zeros;
+  - slide 41: o EOB marca o fim do bloco;
+  - notas p. 90: o Golomb é ótimo para fontes geométricas.
+- **Previsões (antes de correr):** sem cada peça, mais bytes; sem `last`, muitos mais.
+- **Resultados** (5 imagens, bytes a mais sem cada peça):
+
+  | sem | q = 25 | q = 50 | q = 75 |
+  |---|---|---|---|
+  | zigzag | +11,1 % | +3,5 % | +2,1 % |
+  | `last` | +184 % | +10,5 % | **−2,5 %** |
+  | DC por diferença | +5,6 % | +1,5 % | +0,7 % |
+  | bandas | +1,7 % | +5,3 % | +5,4 % |
+- **Estava certo?** Quase: com `q = 75`, sem `last` fica 2,5 % mais pequeno. Nas taxas altas há poucos zeros no fim
+  do bloco, e escrever o `last` custa mais do que poupa.
+- **Decisão:** fica tudo ligado. O `last` ganha muito nas taxas baixas e médias e perde pouco nas altas.
+
+## Claude Code (Claude Opus 5.5) — tamanho do bloco e DCT dos slides
+
+- **Problema:** justificar o bloco 8×8 com uma experiência e confirmar a DCT com o exemplo dos slides.
+- **O que a IA propôs:**
+  - `tests/parte3/correcao/test_dct_slides.cpp`: o bloco do slide 30, comparado com os coeficientes do slide 31;
+  - `tests/parte3/escolha/exp_bloco.cpp`. O codec só tem blocos 8×8, por isso a experiência repete a cadeia para
+    N = 4, 8, 16 e 32 com um codificador **ideal**: a entropia de 1.ª ordem, com o DC por diferença e os AC em 15
+    bandas de frequência (o mesmo modelo para todos os N). Mede a PSNR com o mesmo bpp e o tempo da DCT.
+- **Como verifiquei:**
+  - os 64 coeficientes da nossa DCT, arredondados, são **iguais aos do slide 31**;
+  - a DCT genérica do `exp_bloco` com N = 8 dá o mesmo que a `dct8x8` (diferença 2,8·10⁻¹⁴).
+- **Previsão:** maior bloco, melhor compactação, mas com ganhos cada vez menores; o tempo cresce com N.
+- **Resultados** (plano Y, PSNR com o mesmo bpp):
+
+  | imagem | 4×4 → 8×8 | 8×8 → 16×16 | 16×16 → 32×32 |
+  |---|---|---|---|
+  | lena (0,25 / 1 bpp) | +2,19 / +0,96 dB | +0,72 / +0,24 | +0,04 / −0,14 |
+  | peppers | +1,65 / +0,45 | +0,50 / +0,08 | −0,31 / −0,26 |
+  | baboon (0,5 / 1 bpp) | +0,59 / +0,52 | +0,24 / +0,20 | +0,04 / 0,00 |
+  | airplane | +1,81 / +0,78 | +0,51 / +0,14 | −0,07 / −0,29 |
+
+  Tempo da DCT + IDCT na lena: 5 ms (4×4), 6 ms (8×8), 11 ms (16×16), 19 ms (32×32).
+- **Estava certo?** Sim. A passagem de 4×4 para 8×8 ganha muito. De 8×8 para 16×16 ganha pouco (sobretudo em
+  0,25 bpp), com o dobro do tempo. Com 32×32 já perde.
+- **Decisão:** 8×8.
+  - tem quase todo o ganho, com metade do tempo do 16×16;
+  - erros mais localizados (o efeito de bloco e o *ringing* ficam em zonas pequenas, slide 42);
+  - é o tamanho do JPEG (slide 34).
