@@ -1,0 +1,76 @@
+% Relatório 1 (item 8 do enunciado): 12 páginas no máximo.
+% Compilar nesta pasta, duas vezes: pdflatex relatorio1.tex
+% Cada um escreve só no seu ficheiro: parte1.tex (João), parte2.tex (Francisco), parte3.tex (António)
+\documentclass[a4paper,11pt,oneside,notitlepage]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+\captionsetup[table]{name=Tabela}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=1pt,topsep=3pt}
+\setcounter{tocdepth}{0}
+% os capítulos seguem na mesma página
+\makeatletter
+\patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}{\par}{}{}
+\makeatother
+\titleformat{\chapter}[hang]{\Large\bfseries}{\thechapter}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{10pt}{6pt}
+
+% o que falta aparece a vermelho no PDF
+\newcommand{\afazer}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{5mm}
+{\Huge\bfseries Informação e Codificação\par}
+\vspace{5mm}
+{\LARGE Projeto n.º 2 --- Relatório 1\par}
+\vspace{10mm}
+{\large Universidade de Aveiro\\ Departamento de Eletrónica, Telecomunicações e Informática\par}
+\vspace{12mm}
+\begin{tabular}{llc}
+  \toprule
+  Autor & N.º mecanográfico & Participação \\
+  \midrule
+  João Pinto & \afazer{n.º} & \afazer{\%} \\
+  António Caetano & 114094 & \afazer{\%} \\
+  Francisco Almeida & \afazer{n.º} & \afazer{\%} \\
+  \bottomrule
+\end{tabular}\par
+\vspace{10mm}
+MECT 2026/27 --- \texttt{github.com/J0A0P1/IC\_proj2}\par
+\vspace{3mm}
+17 de dezembro de 2026\par
+\vspace{10mm}
+\includegraphics[width=0.2\linewidth]{ua.pdf}\par
+\vspace{8mm}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\end{titlepage}
+
+\input{introducao}
+\input{parte1}
+\input{parte2}
+\input{parte3}
+\input{conclusao}
+\input{manual}
+
+\end{document}

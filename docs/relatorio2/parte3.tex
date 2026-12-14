@@ -1,0 +1,34 @@
+%% Parte III do Relatório 2 (António)
+%% Fonte: docs/ia/registo-ia-antonio.md
+
+\chapter{Parte III: codec com perdas}
+
+\section{Como usámos a IA}
+
+Na Parte~III usámos o Claude Code (modelo Claude Opus~5.5), com acesso ao repositório e ao terminal. Serviu para esclarecer a matéria antes de programar, para propor código em passos pequenos, para preparar e correr experiências e para rever o codec no fim. Também foi usado para escrever a primeira versão do texto dos relatórios, que depois revimos.
+
+Seguimos quase sempre o mesmo método. Antes de correr um teste escrevíamos o resultado que esperávamos, e só depois víamos o que dava. Quando os dois não batiam certo, era preciso perceber porquê. Os casos seguintes são os que mais nos ensinaram.
+
+\section{Casos}
+
+\paragraph{DCT.} O problema era passar a fórmula das notas para código. A IA propôs a DCT de uma dimensão, e depois a de $8\times8$ aplicada às linhas e às colunas. Para verificar, usámos casos em que já sabíamos o resultado: num bloco liso só o DC pode ser diferente de zero, e no bloco dos slides~30 e~31 os 64 coeficientes têm de ser iguais. O código estava certo. Nós perguntámos se o $\pi$ precisava de tantas casas decimais e testámos com 3,14: apareceram coeficientes falsos de cerca de 0,2. Mudámos para a constante da biblioteca do C++, e aprendemos que a precisão das constantes conta.
+
+\paragraph{Uma citação errada.} Pedimos à IA melhorias para o codec com base em artigos. Uma delas vinha com um ganho de 1,5~dB, atribuído a um artigo do arXiv. Quando pedimos os artigos originais, vimos que esse número não era de lá. A IA corrigiu e nós não usámos o valor. Aprendemos a confirmar sempre a fonte, porque uma resposta errada da IA é escrita com a mesma confiança do que uma certa.
+
+\paragraph{4:2:0.} A IA propôs guardar a cor com metade das linhas e das colunas, e esperávamos um ganho grande com poucos bits. O código estava certo, e os testes com valores calculados à mão confirmaram-no. A ideia é que não: com o mesmo bpp, na airplane perdemos até 6,76~dB. Ficou desligado. Aprendemos que o código pode estar certo e a decisão estar errada, e que só a experiência separa as duas coisas.
+
+\paragraph{Velocidade.} O codificador demorava 0,57~s na lena a cores, muito mais do que o JPEG. Pensámos que era do disco, mas o tempo era o mesmo noutra pasta. A causa estava no código que a própria IA tinha proposto, que calculava os mesmos 64~cossenos em cada DCT. A solução foi guardá-los numa tabela: o tempo desceu para 0,022~s e o ficheiro ficou igual. O primeiro código passava em todos os testes, mas os testes não mediam o tempo.
+
+\paragraph{Comparação com o JPEG.} A IA escreveu o script que corre os quatro codecs. Os resultados pareciam bons, mas a comparação não era justa em dois pontos. O JPEG~2000 estava a usar a wavelet do modo sem perdas, o que lhe tirava entre 0,4 e 2,4~dB. O JPEG usava 4:2:0 por omissão e o nosso codec não, e isso só foi visto mais tarde, numa revisão. Com a cor inteira, a 1~bpp, o JPEG passa de 0,70~dB abaixo de nós para 0,16~dB acima. Aprendemos que, quando o nosso resultado parece bom, é preciso ver primeiro como estão configurados os outros.
+
+\paragraph{Imagens de 16 bits.} Aqui foi a IA que encontrou o problema, ao rever o codec já acabado. Com \texttt{-q~100} o passo ainda era de 128, e nas imagens que usam só uma parte pequena da escala quase todo o detalhe desaparecia. Nós não tínhamos dado por isso, porque a PSNR era alta. A IA propôs uma nova fórmula e correu os testes: os 95 ficheiros de 8~bits ficaram iguais byte a byte, e em 16~bits o erro médio da jkt desceu de 7,3 para 0,0. Aprendemos que uma só medida pode esconder um erro, e que é preciso olhar também para os bpp.
+
+\paragraph{Simplificar o código.} A codificação de entropia vinha da base do grupo e era difícil de explicar. Pedimos à IA para a reescrever de forma mais simples, sem mudar o que faz. Comparámos os ficheiros antes e depois em 60 casos e foram todos iguais.
+
+\section{Avaliação crítica}
+
+Em primeiro lugar, a IA foi mais útil a explicar a matéria, a escrever código pequeno e a preparar testes. Fez em pouco tempo experiências que à mão demorariam muito, e isso permitiu-nos justificar cada decisão com números.
+
+Em segundo lugar, foi menos fiável nas previsões e nas referências. Falhou na citação, no ganho do 4:2:0 e na configuração dos outros codecs. Nenhum destes erros impedia o programa de correr, e por isso só se viam com uma medição ou a ir à fonte.
+
+Por fim, há um risco que não aparece nos testes: ter código que funciona e que não sabemos explicar. Foi por isso que avançámos em passos pequenos e simplificámos o que não era claro. Concluímos que a IA acelera muito o trabalho, mas a decisão e a verificação têm de ser nossas.

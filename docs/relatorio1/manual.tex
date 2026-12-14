@@ -1,0 +1,27 @@
+%% Manual (grupo). Os comandos correm na pasta principal do projeto.
+\chapter*{Manual de utilização}
+\addcontentsline{toc}{chapter}{Manual de utilização}
+
+Em Linux, basta ter o \texttt{make} e um compilador de C++20. O comando \texttt{make} cria os programas na pasta \texttt{bin}. Nas imagens RAW é preciso indicar o tamanho (\texttt{-rows} e \texttt{-cols}) e, em 16~bits, \texttt{-bpp 16} e a ordem dos bytes (\texttt{-be} ou \texttt{-le}). Todos os programas mostram a ajuda com \texttt{-h}.
+
+{\small
+\begin{verbatim}
+make
+
+# Parte I
+./bin/img_hist -o hist.svg lena.ppm            # -bits 0-5 para um intervalo de bits
+./bin/img_quant -b 4 lena.ppm lena_4bits.ppm   # fica com 4 bits por canal
+./bin/img_cmp lena.ppm lena_4bits.ppm          # erro máximo e PSNR
+
+# Parte II, sem perdas
+./bin/img_lossless_enc lena.ppm lena.cmp
+./bin/img_lossless_dec lena.cmp lena_igual.ppm
+
+# Parte III, com perdas (-q de 1 a 100, 75 por omissão)
+./bin/img_lossy_enc -q 50 lena.ppm lena.icy
+./bin/img_lossy_dec lena.icy lena_q50.ppm
+
+# RAW de 16 bits
+./bin/img_lossy_enc -q 50 -rows 1124 -cols 1124 -bpp 16 -be jkt.raw jkt.icy
+\end{verbatim}
+}

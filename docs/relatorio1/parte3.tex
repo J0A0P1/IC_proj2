@@ -1,0 +1,116 @@
+%% Parte III do Relatório 1 (António)
+%% Precisa de: graphicx, booktabs, float, amsmath, icomma, tikz (positioning, arrows.meta)
+%% Os comandos estão em manual.tex. As curvas saem de dados/figura_rd.py
+
+\chapter{Parte III: codec com perdas}
+
+O objetivo desta parte é ter a maior PSNR possível com o menor número de bits por pixel (bpp). Escolhemos um codec baseado na DCT, como o JPEG, porque é uma solução simples, rápida e que dá bons resultados em imagens naturais. Está escrito em C++, porque a DCT faz muitas contas por pixel e o tempo de execução conta.
+
+\section{O codec}
+
+\begin{figure}[H]
+\centering\small
+\begin{tikzpicture}[node distance=5mm, caixa/.style={draw,rounded corners,align=center,inner sep=3pt,minimum height=8mm},>={Stealth[length=2mm]}]
+\node[caixa] (a) {RGB $\to$\\YCbCr};
+\node[caixa,right=of a] (b) {blocos\\$8\times8$};
+\node[caixa,right=of b] (c) {DCT};
+\node[caixa,right=of c,fill=gray!20] (d) {quantização\\(passo $\Delta$)};
+\node[caixa,right=of d] (e) {zigzag, last\\e dif.\ do DC};
+\node[caixa,right=of e] (f) {Golomb\\adaptativo};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e); \draw[->] (e)--(f);
+\end{tikzpicture}
+\caption{Codificador. A cinzento, o único passo que perde informação. O descodificador faz o inverso.}
+\label{fig:p3blocos}
+\end{figure}
+
+Nas imagens a cores passamos de RGB para YCbCr, para quase toda a informação ficar no Y. Cada plano é dividido em blocos de $8\times8$ e a DCT concentra a energia de cada bloco em poucos coeficientes. Como a DCT é ortonormal, o erro nos coeficientes é igual ao erro nos pixels.
+
+Na quantização cada coeficiente é dividido por um passo $\Delta$ e arredondado, e é aqui que está toda a perda. O erro médio ao quadrado é cerca de $\Delta^2/12$, ou seja, se o $\Delta$ passar para o dobro a PSNR desce cerca de 6~dB.
+
+No fim, lemos o bloco em zigzag, para os zeros ficarem juntos, e escrevemos a posição a seguir ao último coeficiente diferente de zero, a que chamámos last. Os zeros depois dessa posição não se escrevem. O DC é escrito como a diferença para o bloco anterior. Usamos o código de Golomb adaptativo da Parte~II, com um parâmetro próprio para o last, para o DC e para cada uma de quatro bandas de frequência, e assim não é preciso guardar tabelas no ficheiro.
+
+\section{Decisões e experiências}
+
+Em cada experiência mudámos só uma peça do codec e comparámos as duas versões com o mesmo bpp, porque com o mesmo \texttt{-q} duas versões gastam bits diferentes.
+
+\begin{table}[H]
+\centering\small
+\caption{Experiências. À esquerda, ganho na PSNR (dB) com o mesmo bpp. À direita, aumento do ficheiro quando se tira cada peça da codificação de entropia (5 imagens, a PSNR não muda).}
+\label{tab:p3exp}
+\begin{tabular}[t]{lcccc}
+  \toprule
+  & \multicolumn{2}{c}{YCbCr vs RGB} & \multicolumn{2}{c}{4:2:0 vs 4:4:4} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  Imagem & 2 bpp & 4 bpp & 2 bpp & 4 bpp \\
+  \midrule
+  lena     & $+0,49$ & $-0,05$ & $-0,41$ & $-0,95$ \\
+  peppers  & $-0,25$ & $-0,65$ & $-1,81$ & $-2,78$ \\
+  baboon   & $+1,50$ & $+0,73$ & $+0,49$ & $-0,49$ \\
+  airplane & $+1,38$ & $+1,07$ & $-3,74$ & $-6,76$ \\
+  \bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{lccc}
+  \toprule
+  & \multicolumn{3}{c}{Aumento do ficheiro} \\
+  \cmidrule(lr){2-4}
+  Sem\ldots & $q = 25$ & $q = 50$ & $q = 75$ \\
+  \midrule
+  zigzag           & $+11,1$\,\% & $+3,5$\,\%  & $+2,1$\,\% \\
+  last             & $+184$\,\%  & $+10,5$\,\% & $-2,5$\,\% \\
+  diferença do DC  & $+5,6$\,\%  & $+1,5$\,\%  & $+0,7$\,\% \\
+  bandas           & $+1,7$\,\%  & $+5,3$\,\%  & $+5,4$\,\% \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cor.} O YCbCr ganha em três das quatro imagens (Tabela~\ref{tab:p3exp}). Na peppers perde um pouco, porque tem cores muito saturadas e a volta para RGB aumenta os erros do Cb e do Cr. Testámos também o 4:2:0, que guarda a cor com metade das linhas e das colunas. Estávamos à espera de um ganho com poucos bits, mas na airplane chega a perder 6,76~dB, porque o detalhe da cor que se deita fora nunca mais volta. Ficámos com o YCbCr e a cor inteira.
+
+\textbf{Tamanho do bloco.} Estimámos os bits pela entropia para blocos de 4, 8, 16 e 32. Na lena, com 0,25~bpp, passar de 4 para 8 ganha 2,19~dB, e de 8 para 16 só mais 0,72~dB com quase o dobro do tempo. Com 32 o ganho desaparece, e em algumas imagens a PSNR já desce. Escolhemos $8\times8$.
+
+\textbf{Entropia.} O last é a peça que mais ajuda: com $q = 25$, sem ele o ficheiro fica quase três vezes maior. Só perde um pouco com $q = 75$, quando há poucos zeros no fim do bloco. Ficou tudo ligado.
+
+\textbf{Passo de quantização.} Com um $\Delta$ linear no \texttt{-q}, a lena ainda tinha 35,6~dB com \texttt{-q~1}, ou seja, não conseguíamos comprimir muito. Passámos para uma fórmula exponencial, em que $b$ é o número de bits por amostra (8 ou 16):
+\[
+  \Delta = 2^{\,(b-1) - b\,(q-1)/99}.
+\]
+Em 8~bits o $\Delta$ vai de 128 a 0,5 e cada 12 pontos de \texttt{-q} valem cerca de 6~dB. Em 16~bits começámos por multiplicar este valor por 256, mas assim o $\Delta$ nunca descia abaixo de 128. Na jkt, 98\,\% dos pixels estão entre 1190 e 1368, e quase todo o detalhe passava a zero, mesmo com \texttt{-q~100}. Com a fórmula atual, o erro médio por pixel nessa imagem desceu de 7,3 para 0,0, e o ficheiro passou de 0,14 para 6,39~bpp.
+
+\textbf{Tempo.} A primeira versão demorava 0,57~s a codificar a lena a cores, porque a DCT calculava sempre os mesmos 64~cossenos. Ao guardá-los numa tabela o tempo desceu para 0,022~s, e o ficheiro é exatamente igual.
+
+\section{Comparação com a família JPEG}
+
+Usámos 19 imagens de 8~bits, 12 PPM e 7 PGM. No JPEG~2000 escolhemos a wavelet 9/7, porque a que vem por omissão é a do modo sem perdas e dá pior PSNR. No JPEG medimos também a versão com a cor inteira (4:4:4) e Huffman otimizado, porque por omissão ele usa 4:2:0 e o nosso codec não.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.93\linewidth]{rd.pdf}
+\caption{Curvas taxa-distorção em três imagens. Quanto mais acima, melhor.}
+\label{fig:p3rd}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Diferença média na PSNR (dB) para o nosso codec, com o mesmo bpp (positivo quer dizer que o outro é melhor), e tempo e memória médios nas PPM (codificar / descodificar).}
+\label{tab:p3jpeg}
+\begin{tabular}{lcccccccc}
+  \toprule
+  & \multicolumn{3}{c}{PPM} & \multicolumn{3}{c}{PGM} & Tempo & Memória \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+  Codec & 0,5 bpp & 1 bpp & 2 bpp & 0,5 bpp & 1 bpp & 2 bpp & (s) & (MiB) \\
+  \midrule
+  Nosso       & 0 & 0 & 0 & 0 & 0 & 0 & 0,03 / 0,03 & 15,8 / 13,4 \\
+  JPEG        & $-0,17$ & $-0,70$ & $-1,92$ & $-0,47$ & $-2,39$ & $-2,08$ & $<0,01$ / $<0,01$ & 2,5 / 2,5 \\
+  JPEG 4:4:4  & $+0,43$ & $+0,16$ & $-0,53$ & $-0,15$ & $-1,87$ & $-0,83$ & -- & -- \\
+  JPEG 2000   & $+3,28$ & $+2,57$ & $+2,31$ & $+2,47$ & $+0,99$ & $-1,00$ & 0,09 / 0,03 & 12,6 / 10,1 \\
+  JPEG-XL     & $+2,22$ & $+1,42$ & $+0,62$ & $+2,09$ & $+1,62$ & $+1,60$ & 0,09 / 0,01 & 44,4 / 17,0 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+Em primeiro lugar, o nosso codec ganha ao JPEG por omissão, mas nas imagens a cores uma boa parte dessa vantagem vem do 4:2:0. Com a cor inteira, o JPEG passa um pouco à frente até 1~bpp.
+
+Em segundo lugar, o JPEG~2000 e o JPEG-XL são quase sempre melhores. Era o que esperávamos, porque usam wavelets ou blocos de vários tamanhos e uma codificação de entropia com contextos. A exceção são as PGM com grandes zonas lisas, como a bird, em que passamos à frente do JPEG~2000.
+
+Por fim, codificamos mais depressa do que o JPEG~2000 e o JPEG-XL, mas o JPEG é o mais rápido e o que usa menos memória, porque nós guardamos os planos inteiros em vírgula flutuante. Cada ponto foi medido uma só vez, com resolução de 0,01~s.
+
+Concluímos que um codec simples consegue ficar ao nível do JPEG em PSNR. Para chegar mais perto do JPEG~2000, o passo seguinte seria usar um $\Delta$ diferente para cada frequência e escolher o parâmetro do Golomb com a informação dos blocos vizinhos.

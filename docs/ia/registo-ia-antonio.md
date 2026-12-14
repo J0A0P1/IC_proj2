@@ -265,3 +265,107 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
   - tem quase todo o ganho, com metade do tempo do 16×16;
   - erros mais localizados (o efeito de bloco e o *ringing* ficam em zonas pequenas, slide 42);
   - é o tamanho do JPEG (slide 34).
+
+## Claude Code (Claude Opus 5.5) — item 7: script de comparação com a família JPEG (`scripts/bench_lossy.sh`)
+
+- **Problema:** medir bpp, PSNR, tempo e memória do nosso codec, do JPEG (`cjpeg`), do JPEG 2000 (`opj_compress`) e
+  do JPEG-XL (`cjxl`), com vários parâmetros por codec, para desenhar as curvas taxa-distorção.
+- **O que a IA propôs:** um script em dois passos (primeiro só o nosso codec, depois os outros três), com a mesma
+  medição do `bench_lossless.py` do grupo (`/usr/bin/time`, uma linha CSV por execução). O JPEG 2000 não tem
+  qualidade, por isso recebe a taxa de compressão `-r` = bpp do original / bpp pretendido.
+- **Como verifiquei:** a linha `-q 50` da lena PPM dá os mesmos 122673 bytes e 37,3678 dB do teste à mão; o JPEG 2000
+  fica nos bpp pedidos (1,0001 para 1 bpp).
+- **Previsão:** o JPEG 2000 e o JPEG-XL acima do nosso; o nosso acima do JPEG em PSNR (o JPEG usa 4:2:0 e matrizes
+  feitas para o olho).
+- **Estava certo?** Na lena, sim nos dois primeiros. Contra o JPEG, o nosso empata nas taxas baixas e só ganha nas
+  médias e altas (o JPEG PPM não passa de ~36 dB). Erro da IA: previu 6 pontos do JPEG 2000 na PGM e foram 7 (o alvo
+  de 6 bpp também está abaixo de 8); esse ponto sai sem perdas (PSNR infinita).
+- **Correções depois da primeira corrida (19 imagens):**
+  - o `opj_compress` usa por omissão a wavelet 5/3 (a do modo sem perdas). Com `-I` (9/7) o JPEG 2000 ganha 0,4 a
+    2,4 dB; passei a usar `-I` para a comparação ser justa;
+  - o script passou a copiar cada imagem para `/tmp`: ler de `/mnt/c` atrasava os codecs rápidos (JPEG 0,07 s em vez
+    de 0,00 s).
+
+## Claude Code (Claude Opus 5.5) — tabela de cossenos na DCT (`prepara_tabela` em `src/lossy_core.h`)
+
+- **Problema:** o nosso codificador demorava 0,57 s na lena PPM, e o JPEG 0,00 s. Não era do disco (o mesmo tempo em
+  `/tmp`). A `dct1d` e a `idct1d` calculavam 64 cossenos em cada chamada: ~12,6 milhões só no codificador.
+- **O que a IA propôs:** calcular os 64 valores `C[k][n]` uma só vez (já com a escala e o α(0)). A `dct1d` soma ao
+  longo de uma linha da tabela e a `idct1d` ao longo de uma coluna (a inversa da DCT é a transposta).
+- **Previsão:** os mesmos bytes e a mesma PSNR (são as mesmas contas) e o tempo abaixo de 0,1 s.
+- **Resultado:** lena PPM `-q 50`: 122673 bytes e 37,3678 dB (iguais), **0,022 s** (26× mais rápido); a PGM também
+  igual (56186 bytes, 41,3256 dB). Testes da DCT (incluindo o dos slides), da cor e do 4:2:0 OK; `make` sem avisos.
+
+## Claude Code (Claude Opus 5.5) — item 7: resultados (`scripts/compara_lossy.py`)
+
+- **Como:** 19 imagens (12 PPM, 7 PGM), `resultados/benchmark-lossy.csv`; PSNR de cada codec com o mesmo bpp por
+  interpolação linear (como o `compara_rd.py`), diferença para o nosso (positivo = melhor que o nosso).
+- **Média da diferença (dB):**
+
+  | | 0,5 bpp | 1 bpp | 2 bpp | 4 bpp |
+  |---|---|---|---|---|
+  | JPEG (PPM / PGM) | −0,17 / −0,47 | −0,70 / −2,39 | −1,92 / −2,08 | −2,83 / — |
+  | JPEG 2000 | +3,28 / +2,47 | +2,57 / +0,99 | +2,31 / −1,00 | +2,41 / — |
+  | JPEG-XL | +2,22 / +2,09 | +1,42 / +1,62 | +0,62 / +1,60 | −0,19 / — |
+
+- **Leitura:** o JPEG fica abaixo (4:2:0 e matrizes feitas para o olho, não para a PSNR); o JPEG 2000 e o JPEG-XL
+  ficam acima, sobretudo nas taxas baixas. Exceção: em PGM com zonas lisas (bird, sample-1920x1280) o nosso passa o
+  JPEG 2000 a 1–2 bpp.
+- **Tempo e memória (média por execução, PPM):** nosso 0,03 s / 16 MiB a codificar; JPEG 0,00 s / 2,5 MiB; JPEG 2000
+  0,09 s / 13 MiB; JPEG-XL 0,09 s / 44 MiB. O nosso guarda os planos inteiros em `double`, por isso usa mais memória
+  que o JPEG.
+- **Limite:** uma só execução por ponto e o `/usr/bin/time` só tem centésimos de segundo.
+
+## Claude Code (Claude Opus 5.5) — simplificar `lossy_entropy.h`, `lossy_codec.h` e `quantize`/`dequantize`
+
+- **Problema:** a codificação de entropia e a cola do codec vinham da base do grupo, num estilo diferente do meu
+  (`? :` encadeados, nomes em inglês, ciclos numa só linha). Precisava de as conseguir explicar linha a linha.
+- **O que a IA propôs:** reescrever no meu estilo, **sem mudar o que fazem**: escadas de `if`, nomes em português
+  (`escreve`, `le`, `dc_anterior`, `previsao`), os 3 passos do bloco marcados com comentários. Mantém os nomes
+  usados por outros ficheiros (`BlockCoder`, `Block`, `kZigzag`, `band`). O `golomb.h` e o `bit_stream.h` ficaram
+  iguais, porque a Parte II também os usa.
+- **Como verifiquei:** md5 do ficheiro comprimido e da imagem descodificada **antes e depois**, em 4 imagens × 3
+  qualidades × as 5 versões da experiência da entropia: as 60 iguais. Tempos iguais (lena PPM 0,02 s; PGM
+  1920×1280 0,08 s). `make` sem avisos, testes OK, `exemplo_bloco` com os mesmos 61 bits.
+- **Previsão:** a mesma saída e a mesma velocidade (com `-O2`, um `if` e um `? :` dão o mesmo código). Certa.
+
+## Claude Code (Claude Opus 5.5) — passo em imagens de 16 bits (`quality_to_step` em `src/lossy_core.h`)
+
+- **Problema:** em 16 bits o Δ era o de 8 bits × 256, por isso com `-q 100` ainda era 128. Três das quatro imagens RAW
+  do eLearning usam só uma parte pequena da escala (na `jkt`, 98 % dos píxeis estão entre 1190 e 1368), e quase todo o
+  detalhe ia a zero, mesmo com a qualidade máxima. O problema foi encontrado pela IA, numa revisão do codec.
+- **O que a IA propôs:** Δ = 2^(15 − 16(q−1)/99) em 16 bits: de 32768 (q = 1, como antes) a 0,5 (q = 100). Em 8 bits
+  a fórmula fica igual. Usar o valor máximo da imagem não chegava: em três destes RAW é 65535.
+- **Como verifiquei** (testes corridos pela IA, versão antiga contra a nova):
+  - 8 bits: 19 imagens × 5 qualidades, os 95 ficheiros comprimidos **iguais byte a byte**, por isso os resultados do
+    item 7 continuam válidos;
+  - 16 bits: as 4 imagens RAW e um PGM de 12 bits codificam e descodificam sem erros;
+  - os testes da DCT, da cor e do 4:2:0 passam; `make` sem avisos.
+- **Resultados com `-q 100`** (erro médio = média de |original − descodificado|):
+
+  | imagem | antes: bpp / erro médio | depois: bpp / erro médio |
+  |---|---|---|
+  | ERIS | 5,43 / 29,5 | 13,43 / 0,0 |
+  | int20040906 | 0,15 / 13,9 | 7,49 / 0,0 |
+  | jkt19980403 | 0,14 / 7,3 | 6,39 / 0,0 |
+  | wht19951018 | 0,12 / 6,3 | 5,61 / 0,0 |
+
+- **Estava certo?** Sim. O preço: em 16 bits, o mesmo `-q` (acima de 1) dá agora ficheiros maiores. Com `-q 100` ficam
+  maiores do que os do codec sem perdas (a `jkt` precisa de ~5,3 bpp), por isso aí compensa usar o sem perdas.
+- **Limite:** tal como na experiência do `-q`, isto não torna o codec mais eficiente; só permite chegar a qualidades
+  que antes não se alcançavam.
+
+## Claude Code (Claude Opus 5.5) — JPEG com a cor inteira (item 7)
+
+- **Problema:** o `cjpeg` usa 4:2:0 por omissão e o nosso codec guarda a cor inteira, por isso a comparação
+  favorecia-nos. Foi a IA que o notou, na revisão do codec.
+- **O que a IA propôs:** medir também o JPEG com `-sample 1x1 -optimize`, nas mesmas 19 imagens.
+- **Resultado** (JPEG face ao nosso, PPM, com o mesmo bpp): +0,43 dB a 0,5 bpp, +0,16 a 1 bpp, −0,53 a 2 bpp e −0,84 a
+  4 bpp. Com 4:2:0 era −0,17, −0,70, −1,92 e −2,83.
+- **Estava certo?** Sim: nas PPM, boa parte da nossa vantagem vinha do 4:2:0.
+
+## Claude Code (Claude Opus 5.5) — guião de estudo e texto dos relatórios
+
+- **Problema:** preparar a defesa e escrever a Parte III dos Relatórios 1 e 2.
+- **O que a IA fez:** atualizou o guião de estudo e escreveu a primeira versão dos textos, a partir deste registo e dos
+  CSV, no estilo dos meus relatórios de MDRS.

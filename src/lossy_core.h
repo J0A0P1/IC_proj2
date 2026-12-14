@@ -263,12 +263,12 @@ inline void idct8x8(const double in[64],double out[64])
 
 //
 // Passo de quantizacao (delta) a partir da qualidade -q (1..100): -q maior -> delta menor
-//
+// cada ~12 pontos de q (~6 em 16 bits) o delta passa a metade, o que da ~+6 dB de PSNR
 // QMAP escolhe a formula (experiencia em tests/parte3/escolha/exp_qmap.sh):
 //   0 = linear (a formula provisoria): delta = (101 - q) / 4  -> vai de 25 (q=1) a 0.25 (q=100)
-//   1 = exponencial: delta = 2^(7 - 8 * (q - 1) / 99)          -> vai de 128 (q=1) a 0.5 (q=100)
-//       cada ~12 pontos de q o delta passa a metade, o que da ~+6 dB de PSNR
-// para imagens de 16 bits o delta e multiplicado por 2^(16-8) = 256 (os valores sao 256 vezes maiores)
+//   1 = exponencial,  8 bits: delta = 2^(7 - 8 * (q - 1) / 99)    -> vai de 128 (q=1) a 0.5 (q=100)
+//                    16 bits: delta = 2^(15 - 16 * (q - 1) / 99)  -> vai de 32768 (q=1) a 0.5 (q=100)
+// em 16 bits tambem tem de chegar a 0.5: ha imagens que so usam uma parte pequena da escala de 0 a 65535
 //
 #ifndef QMAP
 #define QMAP 1
@@ -276,13 +276,13 @@ inline void idct8x8(const double in[64],double out[64])
 
 inline double quality_to_step(int quality,int bpp)
 {
-  double escala = std::ldexp(1.0,bpp - 8); // 1 para 8 bits, 256 para 16 bits
+  double bits = (double)bpp; // 8 ou 16
   double delta;
   if(QMAP == 0)
-    delta = (101.0 - (double)quality) / 4.0;
+    delta = std::ldexp(1.0,bpp - 8) * (101.0 - (double)quality) / 4.0; // em 16 bits, 256 vezes maior
   else
-    delta = std::pow(2.0,7.0 - 8.0 * (double)(quality - 1) / 99.0);
-  return escala * delta;
+    delta = std::pow(2.0,(bits - 1.0) - bits * (double)(quality - 1) / 99.0);
+  return delta;
 }
 
 //
