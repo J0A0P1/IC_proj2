@@ -152,46 +152,61 @@ inline DPlane aumenta_420(const DPlane& m,int rows,int cols)
 }
 
 //
+// Tabela da DCT: C[k][n] = escala(k) * cos(pi * k * (2n+1) / 16)
+//   escala(k) = sqrt(2/8), e no k = 0 ainda a dividir por sqrt(2) (correcao alfa(0) do padrao liso)
+// sao sempre os mesmos 64 numeros, por isso calculam-se uma so vez (na primeira DCT)
+// antes cada dct1d calculava 64 cossenos: na lena PPM eram ~12.6 milhoes de cossenos so no codificador
+//
+inline double C[8][8];
+inline bool tabela_pronta = false;
+
+inline void prepara_tabela()
+{
+  if(tabela_pronta == true)
+    return;
+  double pi = std::numbers::pi; // pi com a precisao maxima
+  for(int k = 0;k < 8;k++)
+  { // para cada padrao k
+    double escala = std::sqrt(2.0 / 8.0);
+    if(k == 0)
+      escala = escala / std::sqrt(2.0);
+    for(int n = 0;n < 8;n++)
+      C[k][n] = escala * std::cos(pi * (double)k * (double)(2 * n + 1) / 16.0);
+  }
+  tabela_pronta = true;
+}
+
+//
 // DCT 1D de 8 valores (notas de IC, eq. 1.81)
 // X[k] = quanto os 8 pixeis se parecem com o padrao k (0 = liso, 7 = muda muito rapido)
 //
 inline void dct1d(const double x[8],double X[8])
 {
-  double pi = std::numbers::pi; // pi com a precisao maxima
+  prepara_tabela();
   for(int k = 0;k < 8;k++)
   { // para cada padrao k
     double soma = 0.0;
-    for(int n = 0;n < 8;n++)
-    { // percorre os 8 pixeis
-      double angulo = pi * (double)k * (double)(2 * n + 1) / 16.0;
-      soma += x[n] * std::cos(angulo);
-    }
-    double escala = std::sqrt(2.0 / 8.0);
-    if(k == 0)
-      escala = escala / std::sqrt(2.0); // correcao alfa(0) do padrao liso
-    X[k] = escala * soma;
+    for(int n = 0;n < 8;n++) // percorre os 8 pixeis
+      soma += C[k][n] * x[n];
+    X[k] = soma;
   }
 }
 
 //
 // DCT 1D inversa (notas de IC, eq. 1.82)
 // volta a construir os 8 pixeis: cada pixel = soma dos 8 padroes, cada um pesado pelo seu coeficiente X[k]
+// usa a mesma tabela: a dct1d soma ao longo de uma linha da tabela (k fixo), a idct1d ao longo de uma coluna
+// (n fixo); a inversa da DCT e a transposta
 //
 inline void idct1d(const double X[8],double x[8])
 {
-  double pi = std::numbers::pi;
+  prepara_tabela();
   for(int n = 0;n < 8;n++)
   { // para cada pixel n
     double soma = 0.0;
-    for(int k = 0;k < 8;k++)
-    { // junta a parte do padrao k
-      double alfa = 1.0;
-      if(k == 0)
-        alfa = 1.0 / std::sqrt(2.0);
-      double angulo = pi * (double)k * (double)(2 * n + 1) / 16.0;
-      soma += alfa * X[k] * std::cos(angulo);
-    }
-    x[n] = std::sqrt(2.0 / 8.0) * soma;
+    for(int k = 0;k < 8;k++) // junta a parte do padrao k
+      soma += C[k][n] * X[k];
+    x[n] = soma;
   }
 }
 
@@ -270,8 +285,22 @@ inline double quality_to_step(int quality,int bpp)
   return escala * delta;
 }
 
-inline int32_t quantize(double coef, double step) { return static_cast<int32_t>(std::lround(coef / step)); }
-inline double dequantize(int32_t q, double step) { return q * step; }
+//
+// Quantizacao: o coeficiente a dividir pelo passo, arredondado para o inteiro mais proximo
+// e a unica perda do codec: o erro de cada coeficiente fica entre -step/2 e +step/2
+//
+inline int32_t quantize(double coef,double step)
+{
+  return (int32_t)std::lround(coef / step);
+}
+
+//
+// O contrario: o inteiro vezes o passo
+//
+inline double dequantize(int32_t q,double step)
+{
+  return (double)q * step;
+}
 
 }  // namespace ic
 
