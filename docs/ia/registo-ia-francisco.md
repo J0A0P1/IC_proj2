@@ -30,3 +30,21 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
 - **O que mudei:** disponibilizei o enunciado e as notas; com apoio da IA foram preparados resultados por imagem e um rascunho do relatório.
 - **O que aprendi:** uma opção pode melhorar a compressão de forma diferente consoante as imagens; é importante medir o efeito e distinguir os resultados da explicação das suas causas.
 
+
+## Codex — textos da Parte II para os relatórios (15 dezembro 2026)
+
+- **Problema:** integrar a parte do Francisco nos dois relatórios comuns, seguindo o estilo já usado pelo grupo.
+- **O que a IA propôs:** textos sobre o codec, as experiências e a comparação no relatório técnico, e casos de uso de IA e limitações no relatório crítico.
+- **Como verifiquei:** a IA comparou os ficheiros principais do codec com os usados nas medições e consultou os CSV e o registo de IA. Compilou cópias temporárias dos relatórios com a língua do pacote Babel alterada para inglês porque faltava o suporte português na instalação local. A compilação dos originais não foi confirmada.
+- **Estava certo?** Os valores apresentados foram retirados dos resultados existentes; os relatórios completos ainda têm secções e dados do grupo por preencher. A versão final e a interpretação devem ser revistas.
+- **O que mudei:** foram preenchidos apenas os ficheiros `parte2.tex` de cada relatório e atualizada esta entrada.
+- **O que aprendi:** por preencher após a minha revisão dos textos.
+
+## Codex — manual da parte sem perdas (15 dezembro 2026)
+
+- **Problema:** completar o manual comum com a utilização do codec lossless para RAW de 16 bits.
+- **O que a IA propôs:** um exemplo de codificação e descodificação RAW e uma indicação sobre a escolha do preditor e a ajuda do programa.
+- **Como verifiquei:** a IA comparou os comandos e as opções com a interface do codificador; a compilação completa do relatório depende do suporte português do Babel.
+- **Estava certo?** Os comandos seguem a interface do programa; não foi repetido neste passo um teste de ida e volta.
+- **O que mudei:** pedi a inclusão dos exemplos no manual; a IA editou `docs/relatorio1/manual.tex`.
+- **O que aprendi:** por preencher após a minha revisão do manual.

@@ -25,3 +25,5 @@ make
 ./bin/img_lossy_enc -q 50 -rows 1124 -cols 1124 -bpp 16 -be jkt.raw jkt.icy
 \end{verbatim}
 }
+
+No codificador sem perdas, a opção \texttt{-p 0} fixa o preditor MED. Sem essa opção, são testados os oito preditores e é escolhido o que produz o ficheiro mais pequeno. A lista de opções está disponível com \texttt{img\_lossless\_enc -h}.

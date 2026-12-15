@@ -1,11 +1,80 @@
-%% Parte II (Francisco), cerca de 3 páginas. Sem código.
+%% Parte II (Francisco): codec e comparação sem perdas.
 \chapter{Parte II: codec sem perdas}
 
+O objetivo é reduzir o tamanho das imagens e recuperar o ficheiro original exatamente. Além dos bits por pixel (bpp), medimos o tempo e a memória, porque um ficheiro mais pequeno pode custar mais a produzir.
+
 \section{O codec}
-\afazer{blocos principais e porque foram escolhidos: cor, predição, contextos e Golomb adaptativo}
+
+O codificador lê a imagem e separa os planos. Nas imagens a cores usa por omissão a transformação inteira reversível YCoCg-R: em vez de guardar diretamente R, G e B, guarda uma componente de luminância e duas diferenças de cor. As diferenças são geralmente menores e os passos inversos recuperam exatamente os canais originais.
+
+Em cada plano, percorremos os pixels da esquerda para a direita e de cima para baixo. Prevemos o pixel a partir dos vizinhos já disponíveis e codificamos o resíduo, isto é, a diferença entre o valor e a previsão. O descodificador conhece os mesmos vizinhos, calcula a mesma previsão e soma-lhe o resíduo. Não há quantização, pelo que a reconstrução é exata. Guardamos também o cabeçalho original e os bytes que vêm depois dos pixels, para recuperar o ficheiro byte a byte.
+
+Testamos os sete preditores lineares do JPEG sem perdas e o MED do JPEG-LS, e guardamos o que der o ficheiro mais pequeno. Por exemplo, com os vizinhos $a=100$, $b=110$ e $c=105$, o MED prevê $a+b-c=105$. Testar todos custa tempo na codificação, mas o descodificador usa apenas o preditor escolhido.
+
+Os resíduos podem ser negativos, por isso mapeamo-los para inteiros não negativos e usamos Golomb com $m=2^k$. O parâmetro $k$ adapta-se aos valores anteriores. Separamos ainda os resíduos por classes de atividade dos vizinhos, para que uma zona lisa e uma aresta possam usar parâmetros diferentes. O descodificador atualiza os mesmos parâmetros pela mesma ordem, sem ser preciso os guardar para cada pixel.
 
 \section{Decisões e experiências}
-\afazer{preditores, YCoCg-R em vez de RGB, com e sem contextos}
+
+Para perceber o efeito de cada opção, mudámos uma peça de cada vez e medimos o bpp médio nas mesmas imagens. Na Tabela~\ref{tab:p2exp}, o modo automático volta a escolher o melhor preditor em cada configuração; na coluna MED usamos esse preditor fixo. Os resultados de RGB só se aplicam às imagens a cores.
+
+\begin{table}[H]
+\centering\small
+\caption{Média de bpp nas experiências de predição, contexto e cor. Menos é melhor.}
+\label{tab:p2exp}
+\begin{tabular}{lrrrr}
+\toprule
+Conjunto & Automático & MED fixo & Sem contexto & RGB \\
+\midrule
+PGM 8 bits & 4,076 & 4,093 & 4,306 & -- \\
+PPM & 13,764 & 13,990 & 14,179 & 14,356 \\
+Kodak & 12,118 & 12,371 & 12,528 & 13,846 \\
+RAW 16 bits & 7,211 & 7,407 & 7,314 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Predição.} O automático é melhor do que o MED fixo nos quatro conjuntos, mas tem de comprimir oito vezes. Nas RAW passa de 7,407 para 7,211~bpp. \textbf{Contexto.} Retirá-lo aumenta o bpp nos quatro conjuntos; o ganho relativo de o usar vai de 1,42\,\% nas RAW a 5,32\,\% nas PGM. \textbf{Cor.} A YCoCg-R reduz o bpp face a RGB em 4,12\,\% nas PPM e 12,48\,\% nas Kodak. Estes resultados medem as opções como um todo; não isolam todas as escolhas internas da adaptação de $k$.
 
 \section{Comparação com outros codecs}
-\afazer{bpp, tempo e memória contra PNG, JPEG-LS, JPEG-XL, zstd e xz}
+
+Usámos 46 imagens: sete PGM de 8~bits, 12 PPM, 23 Kodak e quatro RAW de 16~bits. Comparámos o nosso codec com PNG e JPEG-LS (FFmpeg), JPEG-XL (\texttt{cjxl -d 0}), zstd e xz. Calculámos os bpp por imagem como oito vezes o tamanho comprimido dividido pelo número de pixels; as tabelas mostram a média aritmética dos bpp por imagem, sem ponderar pelas dimensões.
+
+\begin{table}[H]
+\centering\small
+\caption{Compressão média em bpp. Menos é melhor.}
+\label{tab:p2comparacao}
+\begin{tabular}{lrrrrrr}
+\toprule
+Conjunto & Nosso & PNG & JPEG-LS & JPEG-XL & zstd & xz \\
+\midrule
+PGM 8 bits & 4,08 & 5,64 & 3,88 & 3,73 & 5,88 & 4,68 \\
+PPM & 13,76 & 19,17 & 13,86 & 12,02 & 19,59 & 16,53 \\
+Kodak & 12,12 & 6,20 & 12,87 & 4,20 & 6,47 & 4,75 \\
+RAW 16 bits & 7,21 & 9,00 & 7,25 & 7,24 & 8,83 & 7,67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O nosso codec ficou próximo de JPEG-LS e JPEG-XL nas RAW, mas JPEG-XL comprimiu melhor as PGM e PPM. Nas Kodak, JPEG-XL, xz, PNG e zstd ficaram claramente à frente. As 23 imagens Kodak têm apenas 255 ou 256 cores distintas, o que pode favorecer métodos que explorem repetições ou poucas cores; esta observação não demonstra, por si só, a causa da diferença.
+
+\begin{table}[H]
+\centering\small
+\caption{Tempo e pico de memória médios nas 12 PPM, na codificação / descodificação.}
+\label{tab:p2tempo}
+\begin{tabular}{lrr}
+\toprule
+Codec & Tempo (s) & Memória (MiB) \\
+\midrule
+Nosso & 0,225 / 0,029 & 10,8 / 8,7 \\
+PNG & 0,083 / 0,058 & 58,7 / 53,8 \\
+JPEG-LS & 0,095 / 0,131 & 56,0 / 53,2 \\
+JPEG-XL & 0,293 / 0,021 & 47,8 / 19,0 \\
+ zstd & 0,002 / $<0,01$ & 4,4 / 3,3 \\
+ xz & 0,194 / 0,031 & 26,6 / 2,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Medimos cada caso três vezes com \texttt{/usr/bin/time}; para cada imagem usámos a mediana e depois calculámos a média por conjunto. A resolução do tempo é 0,01~s. O tempo inclui o arranque do programa e o acesso aos ficheiros, e o pico de memória é o RSS do processo. As ferramentas podem usar diferentes números de \textit{threads}, pelo que a comparação de velocidade tem de ser lida com cuidado. As RAW foram convertidas para PGM de 16~bits para os codecs de imagem externos, fora do tempo medido.
+
+O nosso codec, zstd e xz recuperaram os 46 ficheiros byte a byte; para PNG, JPEG-LS e JPEG-XL verificámos os pixels, dimensões, canais e valor máximo, sem exigir o cabeçalho original. Estes testes não garantem o comportamento em todas as imagens possíveis.

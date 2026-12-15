@@ -1,11 +1,22 @@
-%% Parte II (Francisco), cerca de 1 página e meia
+%% Parte II do Relatório 2 (Francisco)
 \chapter{Parte II: codec sem perdas}
 
 \section{Como usámos a IA}
-\afazer{ferramenta e para que serviu}
+
+Na Parte~II usámos o Codex com acesso aos ficheiros e ao terminal. Serviu para analisar o codec e a documentação existentes, preparar e executar a comparação com outros compressores, consultar as notas e o enunciado e escrever uma primeira versão dos textos. O codec já existia; nesta utilização não alterámos o seu código.
 
 \section{Casos}
-\afazer{em cada caso: qual era o problema, o que propôs a IA, como verificámos, se estava certo, o que mudámos e o que aprendemos}
+
+\paragraph{Comparação e testes.} O problema era medir compressão, tempo e memória e verificar se os ficheiros voltavam iguais. A IA propôs o script \texttt{bench\_lossless.py}. O script executou os codecs nas 46 imagens, três vezes por método. Para o nosso codec, zstd e xz comparou os ficheiros byte a byte; para PNG, JPEG-LS e JPEG-XL comparou os pixels e os dados essenciais da imagem. As reconstruções passaram. Aprendemos que pixels iguais não garantem um ficheiro igual, porque os cabeçalhos também podem mudar.
+
+\paragraph{Nomes RAW.} A primeira versão do script procurava um padrão que não reconhecia um dos ficheiros RAW, cujo nome usa um sublinhado antes de \texttt{u16be}. A expressão foi corrigida e o caso voltou a ser medido. Um script que funciona com exemplos pequenos não garante que reconhece todos os nomes do conjunto.
+
+\paragraph{Cor e contextos.} Para justificar as escolhas do codec, a IA propôs medir versões que mudam uma opção de cada vez. A YCoCg-R reduziu o bpp médio face a RGB em 4,12\,\% nas PPM e 12,48\,\% nas Kodak. O ganho dos contextos variou entre 1,42\,\% e 5,32\,\%, conforme o conjunto. Isto mostrou que uma decisão não tem necessariamente o mesmo efeito em todas as imagens e que uma comparação entre configurações completas não explica cada detalhe interno.
+
+\paragraph{Resultados Kodak.} O nosso codec ficou bastante atrás de JPEG-XL nesse conjunto. A IA contou as cores e encontrou apenas 255 ou 256 cores distintas por imagem. Isso pode ajudar a explicar a diferença, mas não prova qual o mecanismo responsável. A hipótese ficou identificada como tal, sem ser apresentada como conclusão da experiência.
 
 \section{Avaliação crítica}
-\afazer{onde ajudou e onde falhou}
+
+A IA ajudou a preparar o benchmark e a reunir medições que seriam demoradas de executar manualmente. Também ajudou a localizar nas notas os preditores e o código de Golomb e a organizar os resultados para o relatório.
+
+A primeira versão do script tinha uma limitação nos nomes RAW e foi preciso corrigi-la. Além disso, uma reconstrução correta não confirma que a comparação de tempos seja totalmente justa: os programas incluem custos de arranque e podem usar números diferentes de \textit{threads}. Os testes dão confiança nos casos medidos, mas não demonstram que o codec funciona para todas as imagens. Por isso, mantivemos os resultados, as condições de medição e as limitações explícitos.
