@@ -1,14 +1,78 @@
-%% Parte I (João), cerca de 2 páginas. Sem código.
+%% Parte I (João). Números: bin/img_hist, bin/img_quant e bin/img_cmp nas imagens do eLearning.
 \chapter{Parte I: análise e quantização de imagens}
 
+Nesta parte fizemos três programas: o \texttt{img\_hist}, o \texttt{img\_quant} e o \texttt{img\_cmp}. Servem para conhecer as imagens antes de as comprimir, e são também as ferramentas com que medimos os codecs das Partes~II e~III.
+
 \section{Leitura das imagens}
-\afazer{formatos RAW, PGM e PPM; 8 e 16 bits; ordem dos bytes}
+
+Guardamos todas as imagens da mesma forma: um vetor de amostras de 16~bits, linha a linha, com os canais R, G e B intercalados nas PPM. Assim, a amostra do canal $ch$ do píxel $(r,c)$ está na posição $(r \cdot \text{colunas} + c)\cdot\text{canais} + ch$, e os três programas (e os codecs) leem as imagens com o mesmo código. Um RAW não tem cabeçalho, por isso as linhas, as colunas e o número de bits vêm da linha de comando. Em 16~bits cada amostra ocupa dois bytes: nas PGM o byte mais significativo vem sempre primeiro (big-endian), e nos RAW a ordem escolhe-se com \texttt{-be} ou \texttt{-le}.
 
 \section{Histogramas e entropia (\texttt{img\_hist})}
-\afazer{histogramas, entropia dos pixels e das diferenças horizontais e verticais, intervalo de bits; resultados em várias imagens}
+
+O histograma é um vetor de contadores, um por cada valor possível. A partir dele calculamos a entropia de primeira ordem, $H = -\sum_i p_i \log_2 p_i$, em que $p_i$ é o número de vezes que aparece o valor $i$ a dividir pelo total de amostras. Fazemos o mesmo às diferenças horizontais, $x(r,c)-x(r,c-1)$, e verticais, $x(r,c)-x(r-1,c)$; a primeira coluna (ou linha) não tem vizinho e fica de fora. Com \texttt{-bits lo-hi} o programa usa só os bits \texttt{lo} a \texttt{hi} de cada amostra.
+
+\teoria{A entropia de primeira ordem é o menor número médio de bits por amostra que se consegue com um código que trata cada amostra sem olhar para as outras (notas~\cite{notas}, cap.~4). Se as diferenças entre vizinhos tiverem menos entropia do que os valores, compensa codificar diferenças em vez de píxeis. É a ideia da codificação preditiva (cap.~6), que usámos na Parte~II.}
+
+O histograma é desenhado num ficheiro SVG, com um painel por canal (Figura~\ref{fig:p1hist}). Escolhemos o SVG porque é só texto e não precisa de nenhuma biblioteca. Em 16~bits há 65\,536 valores possíveis para 1024 píxeis de largura, por isso cada barra junta 64 valores; a entropia, essa, é sempre calculada com todos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{hist8.png}\hfill
+\includegraphics[width=0.49\linewidth]{hist05.png}
+\caption{Histogramas da lena.pgm feitos pelo \texttt{img\_hist}: todos os bits (à esquerda) e só os bits 0 a 5 (\texttt{-bits 0-5}, à direita).}
+\label{fig:p1hist}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Entropia de primeira ordem (bits por amostra) dos valores e das diferenças, medida com o \texttt{img\_hist}. Nas PPM, média dos três canais.}
+\label{tab:p1ent}
+\begin{tabular}{lccc@{\hspace{2em}}lccc}
+  \toprule
+  Imagem & Valores & Dif.\ hor. & Dif.\ vert. & Imagem & Valores & Dif.\ hor. & Dif.\ vert. \\
+  \midrule
+  lena.pgm    & 7,44 & 5,05 & 4,66 & lena.ppm     & 7,27 & 5,21 & 4,87 \\
+  barbara.pgm & 7,47 & 6,02 & 5,34 & baboon.ppm   & 7,64 & 6,51 & 6,79 \\
+  bird.pgm    & 6,73 & 4,63 & 4,33 & airplane.ppm & 6,58 & 4,68 & 4,70 \\
+  us000029.7.pgm & 3,04 & 2,57 & 2,80 & jkt (RAW, 16 bits) & 5,98 & 5,50 & 5,48 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+Analisando a Tabela~\ref{tab:p1ent}, podemos ver que em todas as imagens as diferenças têm menos entropia do que os valores, entre cerca de 0,5~bits (us000029.7 e jkt) e 2,8~bits (lena.pgm) a menos. Faz sentido: píxeis vizinhos costumam ser parecidos, e por isso as diferenças ficam concentradas perto de 0. Entre as imagens naturais, a baboon é a que ganha menos, porque tem muita textura (o pelo do animal) e os vizinhos variam mais. Na us000029.7 e na jkt os próprios valores já têm pouca entropia, e sobra pouco para ganhar.
+
+A Figura~\ref{fig:p1hist} mostra o outro lado da mesma ideia. Os bits 0 a 5 da lena têm um histograma quase plano e entropia de 5,997~bits, praticamente o máximo de 6: os bits de baixo comportam-se como ruído. Já os bits 6 e 7 têm só 1,80~bits de entropia. Ou seja, a estrutura que um codec pode aproveitar está nos bits de cima.
 
 \section{Quantização (\texttt{img\_quant})}
-\afazer{quantização escalar uniforme: método escolhido e porquê}
+
+Seguimos a quantização escalar uniforme das notas (secção~1.1.2). Uma imagem com $B$~bits tem valores entre 0 e $2^B-1$; para ficar com $b$~bits, dividimos essa gama em $2^b$ células de largura $\Delta = 2^{B-b}$, e cada amostra passa para o meio da sua célula, $k\Delta + \Delta/2$, com $k = \lfloor x/\Delta \rfloor$. Como $\Delta$ é uma potência de 2, as contas fazem-se com deslocamentos de bits, em inteiros. $B$ é o número de bits do valor máximo da imagem (um PGM com máximo 4095 tem $B = 12$), e o nível nunca passa desse máximo. A imagem de saída tem o mesmo formato e o mesmo tamanho: mudam os valores, não o número de bytes.
+
+\teoria{Com os níveis no meio das células, o erro fica entre $-\Delta/2$ e $\Delta/2$ e o erro quadrático médio é cerca de $\Delta^2/12$. Cada bit a mais divide $\Delta$ por 2 e sobe a relação sinal-ruído cerca de 6,02~dB (notas, eq.~1.7). Na Parte~III usamos a mesma relação para ligar o \texttt{-q} ao passo de quantização.}
 
 \section{Comparação de imagens (\texttt{img\_cmp})}
-\afazer{erro absoluto máximo e PSNR; PSNR em função do número de bits}
+
+O \texttt{img\_cmp} mostra o erro absoluto máximo e a PSNR, $10\log_{10}(\text{máx}^2/\text{MSE})$~dB, com o valor máximo do original. Nas PPM mostra um valor por canal e outro para as três juntas (a linha \texttt{all}, que é a que usamos nos codecs). As notas definem a SNR; a PSNR é a mesma ideia, mas com a potência do valor máximo no lugar da potência do sinal. Duas imagens iguais dão MSE nulo e PSNR infinita, e se as imagens não tiverem o mesmo tamanho, canais e máximo o programa recusa compará-las.
+
+Para testar o \texttt{img\_quant} e o \texttt{img\_cmp} ao mesmo tempo, quantizámos a lena com $b$ de 1 a 7 e comparámos cada resultado com o original (Tabela~\ref{tab:p1quant}).
+
+\begin{table}[H]
+\centering\small
+\caption{Imagens quantizadas com $b$~bits pelo \texttt{img\_quant} e medidas com o \texttt{img\_cmp}. A última linha é a PSNR prevista com $\text{MSE}=\Delta^2/12$.}
+\label{tab:p1quant}
+\begin{tabular}{lccccccc}
+  \toprule
+  $b$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+  \midrule
+  Erro máximo (lena.pgm)    & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\
+  PSNR lena.pgm (dB)  & 16,84 & 22,89 & 28,90 & 34,68 & 40,73 & 46,37 & 51,14 \\
+  PSNR lena.ppm (dB)  & 17,27 & 22,94 & 28,65 & 34,69 & 40,69 & 46,35 & 51,21 \\
+  PSNR prevista (dB) & 16,78 & 22,80 & 28,82 & 34,84 & 40,86 & 46,88 & 52,90 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+Em primeiro lugar, o erro máximo é sempre $\Delta/2$, como era de esperar com os níveis no meio das células. Em segundo lugar, a PSNR sobe cerca de 6~dB por cada bit, e fica muito perto da prevista. A única diferença maior é com 7~bits (51,1 contra 52,9~dB). A razão é que aí $\Delta=2$, e como os valores são inteiros o erro só pode ser 0 ou $-1$: o MSE fica 0,5 em vez de $\Delta^2/12 = 0,33$.
+
+Nas imagens de 16~bits a regra não é tão regular. Na jkt, que tem quase todos os valores entre 1190 e 1368, a PSNR chega a descer quando se junta um bit: de 48,4 para 47,7~dB ao passar de 5 para 6~bits, e de 64,4 para 55,5~dB de 7 para 8~bits. Com tão poucos valores diferentes, o erro depende de onde cai o meio de cada célula em relação a essa faixa, e não só de $\Delta$. Também é preciso cuidado ao ler a PSNR destas imagens: com 4~bits a jkt tem 38,5~dB, mas o erro máximo é 2048. A PSNR parece boa só porque é calculada com o máximo 65\,535, muito acima dos valores que a imagem usa.
+
+Na jkt ($1124\times1124$, 16~bits), o \texttt{img\_hist} demora 0,09~s e usa 14~MiB. Para confirmar as contas usámos também imagens pequenas com o resultado conhecido: num bloco $4\times4$ com os valores 10, 12, 14 e 16, quatro vezes cada um, a entropia dos valores tem de ser 2~bits e a das diferenças 0,918~bits, e foi isso que o \texttt{img\_hist} mostrou.

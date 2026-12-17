@@ -1,5 +1,14 @@
-%% Introdução (grupo), cerca de meia página
-\chapter*{Introdução}
-\addcontentsline{toc}{chapter}{Introdução}
+%% 1. Organização do sistema (grupo)
+\chapter{Organização do sistema}
 
-\afazer{objetivo do projeto, linguagem escolhida e porquê, organização dos programas e imagens de teste}
+O trabalho tem três partes. Na Parte~I fizemos ferramentas para analisar e quantizar imagens RAW, PGM e PPM, de 8 e de 16~bits. Na Parte~II fizemos um codec sem perdas e na Parte~III um codec com perdas, e comparámos cada um com codecs conhecidos.
+
+\paragraph{Linguagem.} Todos os programas são em C++20. O enunciado avalia o tempo e a memória, e os dois codecs fazem várias contas por píxel (uma previsão e um código de Golomb no sem perdas, uma DCT no com perdas). Em C++ isto corre compilado e com a memória sob controlo. Também nos deixa escrever bit a bit sem bibliotecas externas, por isso a instalação só precisa do \texttt{g++} e do \texttt{make}. O Python ficou para os scripts de medição e os gráficos, onde a velocidade não conta.
+
+\paragraph{Estrutura.} Há um programa por item do enunciado (sete ao todo), com a mesma interface: \texttt{-h} mostra a ajuda, e o código de saída é 0 quando corre bem, 1 num erro de ficheiro e 2 numa chamada inválida. O que tem de ser igual em vários programas está num só ficheiro: a leitura e escrita das imagens, a PSNR, a escrita de bits, o código de Golomb e o cabeçalho dos ficheiros comprimidos. Assim, o codificador e o descodificador fazem exatamente as mesmas contas, e o Golomb das Partes~II e~III é o mesmo. O cabeçalho original da imagem (com os comentários) e os bytes que vêm depois dos píxeis são guardados tal como estão, para o ficheiro descodificado ser igual byte a byte. Tudo compila com \texttt{-Wall -Wextra -Wshadow} sem avisos.
+
+\paragraph{Imagens e medidas.} Usámos as 46 imagens do eLearning: 12 PPM, 7 PGM de 8~bits, 23 Kodak (PPM com poucas cores) e 4 RAW de 16~bits. A taxa é medida em bits por píxel, $\text{bpp} = 8 \times \text{bytes} / (\text{linhas}\times\text{colunas})$, e o erro pela PSNR, $10\log_{10}(\text{máx}^2/\text{MSE})$~dB, com o valor máximo do original. O tempo e a memória máxima vêm do \texttt{/usr/bin/time}, em Linux (WSL). Os números das tabelas saem dos nossos programas e dos scripts e CSV guardados no repositório (\texttt{scripts/}, \texttt{tests/} e \texttt{resultados/}).
+
+\paragraph{Como verificámos.} Sempre que possível, testámos as peças com casos de resultado conhecido, calculado à mão ou tirado dos slides: por exemplo, a entropia de um bloco $4\times4$ e os 64 coeficientes da DCT do exemplo dos slides. O codec sem perdas foi testado com ida e volta nas 46 imagens (\texttt{cmp} sem diferenças). Em cada decisão mudámos uma só peça e medimos as duas versões nas mesmas imagens.
+
+Este relatório foi escrito com a ajuda de ferramentas de IA, na relação com a matéria e na escolha do que escrever; esse uso está descrito no Relatório~2.

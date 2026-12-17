@@ -1,29 +1,44 @@
-%% Manual (grupo). Os comandos correm na pasta principal do projeto.
-\chapter*{Manual de utilização}
-\addcontentsline{toc}{chapter}{Manual de utilização}
+%% Manual de utilização (pedido no item 8 do enunciado). Comandos testados num clone limpo do repositório.
+\chapter{Manual de utilização}
 
-Em Linux, basta ter o \texttt{make} e um compilador de C++20. O comando \texttt{make} cria os programas na pasta \texttt{bin}. Nas imagens RAW é preciso indicar o tamanho (\texttt{-rows} e \texttt{-cols}) e, em 16~bits, \texttt{-bpp 16} e a ordem dos bytes (\texttt{-be} ou \texttt{-le}). Todos os programas mostram a ajuda com \texttt{-h}.
+\paragraph{Compilar.} É preciso Linux (ou WSL no Windows) com o \texttt{g++} (C++20) e o \texttt{make}; não há bibliotecas externas. O Python~3 com o \texttt{matplotlib} só serve para os scripts de medição. Na pasta do projeto:
 
-{\small
-\begin{verbatim}
-make
+{\footnotesize\begin{verbatim}
+make deps     # instala as dependências (Ubuntu/Debian, usa sudo)
+make          # compila os sete programas para bin/
+make clean    # apaga a pasta bin/
+\end{verbatim}}
 
-# Parte I
-./bin/img_hist -o hist.svg lena.ppm            # -bits 0-5 para um intervalo de bits
-./bin/img_quant -b 4 lena.ppm lena_4bits.ppm   # fica com 4 bits por canal
-./bin/img_cmp lena.ppm lena_4bits.ppm          # erro máximo e PSNR
+\paragraph{Correr.} Os programas correm a partir da pasta do projeto, como \texttt{bin/nome}, e todos mostram a ajuda com \texttt{-h}. Aceitam PGM, PPM e RAW. Um RAW não tem cabeçalho, por isso é preciso juntar \texttt{-rows R -cols C} e, em 16~bits, \texttt{-bpp 16} (a ordem dos bytes é \texttt{-be} por omissão, ou \texttt{-le}). Os descodificadores não precisam de opções, porque leem tudo do cabeçalho do ficheiro comprimido.
 
-# Parte II, sem perdas
-./bin/img_lossless_enc lena.ppm lena.cmp
-./bin/img_lossless_dec lena.cmp lena_igual.ppm
+{\footnotesize\begin{verbatim}
+bin/img_hist [-bits lo-hi] [-o h.svg] img     # entropia e histograma (Parte I)
+bin/img_quant -b bits img saida               # quantização uniforme (Parte I)
+bin/img_cmp original outra                    # erro máximo e PSNR (Parte I)
+bin/img_lossless_enc [-p N] [-c 0|1] [-noctx] [-v] img comprimido   # Parte II
+bin/img_lossless_dec comprimido saida
+bin/img_lossy_enc [-q 1..100] [-v] img comprimido                   # Parte III
+bin/img_lossy_dec comprimido saida
+\end{verbatim}}
 
-# Parte III, com perdas (-q de 1 a 100, 75 por omissão)
-./bin/img_lossy_enc -q 50 lena.ppm lena.icy
-./bin/img_lossy_dec lena.icy lena_q50.ppm
+No codec sem perdas, \texttt{-p N} fixa o preditor (0 é o MED; por omissão testa os oito e guarda o melhor), \texttt{-c 0} usa RGB em vez de YCoCg-R e \texttt{-noctx} tira as classes de atividade. No codec com perdas, um \texttt{-q} maior dá mais qualidade (75 por omissão). Nos dois, \texttt{-v} mostra o tamanho, os bpp e o tempo.
 
-# RAW de 16 bits
-./bin/img_lossy_enc -q 50 -rows 1124 -cols 1124 -bpp 16 -be jkt.raw jkt.icy
-\end{verbatim}
-}
+\paragraph{Exemplo.} Com a lena.ppm do eLearning na pasta do projeto:
 
-No codificador sem perdas, a opção \texttt{-p 0} fixa o preditor MED. Sem essa opção, são testados os oito preditores e é escolhido o que produz o ficheiro mais pequeno. A lista de opções está disponível com \texttt{img\_lossless\_enc -h}.
+{\footnotesize\begin{verbatim}
+bin/img_lossy_enc -v -q 50 lena.ppm lena.icy   # 122673 bytes, 3,74 bpp
+bin/img_lossy_dec lena.icy l.ppm
+bin/img_cmp lena.ppm l.ppm                     # linha all: PSNR 37,37 dB
+bin/img_lossless_enc -v lena.ppm lena.icl      # 13,75 bpp
+bin/img_lossless_dec lena.icl r.ppm
+cmp lena.ppm r.ppm                             # sem diferenças
+\end{verbatim}}
+
+\paragraph{Repetir as medições.} Depois do \texttt{make}; o README indica as ferramentas externas a instalar.
+
+{\footnotesize\begin{verbatim}
+python3 scripts/bench_lossless.py imagens... > resultados.csv         # Parte II
+scripts/bench_lossy.sh imagens... > resultados/benchmark-lossy.csv    # Parte III
+python3 scripts/compara_lossy.py resultados/benchmark-lossy.csv
+python3 scripts/grafico_lossy.py resultados/benchmark-lossy.csv resultados/graficos
+\end{verbatim}}

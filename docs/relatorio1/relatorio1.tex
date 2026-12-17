@@ -1,17 +1,19 @@
-% Relatório 1 (item 8 do enunciado): 12 páginas no máximo.
+% Relatório 1 (item 8 do enunciado): 12 páginas no máximo, sem código.
 % Compilar nesta pasta, duas vezes: pdflatex relatorio1.tex
-% Cada um escreve só no seu ficheiro: parte1.tex (João), parte2.tex (Francisco), parte3.tex (António)
+% Cada um escreve no seu ficheiro: parte1.tex (João), parte2.tex (Francisco), parte3.tex (António)
+% Os números vêm de resultados/*.csv, dos programas em bin/ e de dados/jpeg-444.csv.
 \documentclass[a4paper,11pt,oneside,notitlepage]{report}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[portuguese]{babel}
 \usepackage[margin=2.1cm]{geometry}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{icomma}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -22,49 +24,64 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figuras/}}
 \captionsetup[table]{name=Tabela}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\setlength{\intextsep}{6pt}
 \setlength{\emergencystretch}{2em}
 \setlist{itemsep=1pt,topsep=3pt}
-\setcounter{tocdepth}{0}
-% os capítulos seguem na mesma página
+\setcounter{tocdepth}{1}
 \makeatletter
 \patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}{\par}{}{}
 \makeatother
 \titleformat{\chapter}[hang]{\Large\bfseries}{\thechapter}{0.6em}{}
-\titlespacing*{\chapter}{0pt}{10pt}{6pt}
+\titlespacing*{\chapter}{0pt}{8pt}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
 
-% o que falta aparece a vermelho no PDF
+% caixa que liga a matéria das aulas à decisão
+\definecolor{uaaccent}{RGB}{0,92,140}
+\newcommand{\teoria}[1]{\par\smallskip\noindent\colorbox{uaaccent!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\color{uaaccent}Da matéria à decisão.} #1}}\par\smallskip}
 \newcommand{\afazer}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
+\tikzset{caixa/.style={draw,rounded corners,align=center,inner sep=3pt,minimum height=8mm,font=\small},>={Stealth[length=2mm]}}
 
 \begin{document}
 \begin{titlepage}
 \centering
-\vspace*{5mm}
+\vspace*{25mm}
 {\Huge\bfseries Informação e Codificação\par}
 \vspace{5mm}
 {\LARGE Projeto n.º 2 --- Relatório 1\par}
+\vspace{3mm}
+{\large Codecs de imagem com e sem perdas\par}
 \vspace{10mm}
 {\large Universidade de Aveiro\\ Departamento de Eletrónica, Telecomunicações e Informática\par}
 \vspace{12mm}
-\begin{tabular}{llc}
+\begin{tabular}{lllc}
   \toprule
-  Autor & N.º mecanográfico & Participação \\
+  Autor & N.º mecanográfico & Email & Participação \\
   \midrule
-  João Pinto & \afazer{n.º} & \afazer{\%} \\
-  António Caetano & 114094 & \afazer{\%} \\
-  Francisco Almeida & 107555 & \afazer{\%} \\
+  João Pinto & 113093 & \texttt{joaop1@ua.pt} & 33\,\% \\
+  António Caetano & 114094 & \texttt{antonio.caetano@ua.pt} & 33\,\% \\
+  Francisco Almeida & 107555 & \texttt{fra.almeida@ua.pt} & 33\,\% \\
   \bottomrule
 \end{tabular}\par
 \vspace{10mm}
 MECT 2026/27 --- \texttt{github.com/J0A0P1/IC\_proj2}\par
 \vspace{3mm}
 17 de dezembro de 2026\par
-\vspace{10mm}
-\includegraphics[width=0.2\linewidth]{ua.pdf}\par
-\vspace{8mm}
-{\small\setlength{\parskip}{0pt}\tableofcontents}
+\vfill
+\includegraphics[width=0.25\linewidth]{ua.pdf}
 \end{titlepage}
+
+\pagenumbering{roman}
+\begin{abstract}
+\noindent Descrevemos os sete programas do trabalho e as decisões que os moldaram, cada uma ligada à matéria da UC e a uma medição feita nas imagens do eLearning. Na Parte~I, as ferramentas de análise mostram que as diferenças entre píxeis vizinhos têm entre 0,5 e 2,8~bits a menos de entropia do que os próprios píxeis, e que a quantização uniforme segue a regra dos 6~dB por bit. Na Parte~II, um codec sem perdas preditivo (preditores do JPEG sem perdas e do JPEG-LS, contextos de atividade, YCoCg-R e Golomb adaptativo) fica perto do JPEG-LS nas PPM, PGM e RAW de 16~bits, mas perde nas imagens com poucas cores. Na Parte~III, um codec com perdas baseado na DCT $8\times8$, com um só passo de quantização, ganha em PSNR ao JPEG com as opções por omissão e fica 1 a 3~dB abaixo do JPEG~2000 e do JPEG-XL nas taxas baixas.
+\end{abstract}
+
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
 
 \input{introducao}
 \input{parte1}
@@ -73,4 +90,12 @@ MECT 2026/27 --- \texttt{github.com/J0A0P1/IC\_proj2}\par
 \input{conclusao}
 \input{manual}
 
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{notas} A. J. Pinho, \emph{Some notes for the course Information and Coding} (\texttt{ic-notas}), Universidade de Aveiro, 2026.
+\bibitem{slides} Slides das aulas teóricas de Informação e Codificação (compressão de imagem e JPEG), Universidade de Aveiro, 2026.
+\bibitem{wallace} G. K. Wallace, ``The JPEG still picture compression standard'', \emph{Communications of the ACM}, 34(4), 1991.
+\bibitem{loco} M. J. Weinberger, G. Seroussi, G. Sapiro, ``The LOCO-I lossless image compression algorithm: principles and standardization into JPEG-LS'', \emph{IEEE Trans. Image Processing}, 9(8), 2000.
+\end{thebibliography}
+}
 \end{document}

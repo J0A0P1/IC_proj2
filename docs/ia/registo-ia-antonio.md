@@ -2,6 +2,10 @@
 
 Formato do grupo: problema → o que a IA propôs → como verifiquei → estava certo? → o que mudei → o que aprendi.
 
+Nota (17 dezembro): na limpeza final tirámos do repositório o que o enunciado não pede: os testes de
+`tests/parte3/correcao/` e o `tests/parte3/exemplo_bloco.cpp`. Não foram apagados, estão na pasta `IC_proj2_extra`,
+fora do projeto. As entradas abaixo ficam como foram escritas, com os caminhos da altura.
+
 ## Claude Code (Claude Opus 5.5) — estudo da teoria
 
 - **Problema:** estudar a matéria da Parte III (codec com perdas) antes de programar.
@@ -70,7 +74,7 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
   - a `idct1d` (eq. 1.82);
   - a DCT 2D como DCT separável: DCT 1D nas 8 linhas e depois nas 8 colunas;
   - a inversa faz o mesmo com a `idct1d`;
-  - teste em `tests/parte3/test_dct8x8.cpp`.
+  - teste em `tests/parte3/test_dct8x8.cpp` (mais tarde em `correcao/`, hoje fora do projeto).
 - **Como verifiquei** (`tests/parte3/test_dct8x8.cpp`):
   1. bloco liso (tudo 100): só o DC ≠ 0, com valor 800 (= 100 × 8);
   2. bloco metade escura / metade clara (igual em todas as linhas): só a 1.ª linha de coeficientes ≠ 0, porque
@@ -326,7 +330,7 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
   iguais, porque a Parte II também os usa.
 - **Como verifiquei:** md5 do ficheiro comprimido e da imagem descodificada **antes e depois**, em 4 imagens × 3
   qualidades × as 5 versões da experiência da entropia: as 60 iguais. Tempos iguais (lena PPM 0,02 s; PGM
-  1920×1280 0,08 s). `make` sem avisos, testes OK, `exemplo_bloco` com os mesmos 61 bits.
+  1920×1280 0,08 s). `make` sem avisos, testes OK, `exemplo_bloco` com os mesmos 61 bits (hoje fora do projeto).
 - **Previsão:** a mesma saída e a mesma velocidade (com `-O2`, um `if` e um `? :` dão o mesmo código). Certa.
 
 ## Claude Code (Claude Opus 5.5) — passo em imagens de 16 bits (`quality_to_step` em `src/lossy_core.h`)
@@ -367,5 +371,21 @@ Formato do grupo: problema → o que a IA propôs → como verifiquei → estava
 ## Claude Code (Claude Opus 5.5) — guião de estudo e texto dos relatórios
 
 - **Problema:** preparar a defesa e escrever a Parte III dos Relatórios 1 e 2.
-- **O que a IA fez:** atualizou o guião de estudo e escreveu a primeira versão dos textos, a partir deste registo e dos
-  CSV, no estilo dos meus relatórios de MDRS.
+- **O que a IA fez:** atualizou o guião de estudo e deu uma proposta de texto, a partir deste registo e dos CSV, que
+  depois mudámos à nossa maneira (cortes, só o que o enunciado pede, a nossa forma de escrever, como em MDRS).
+- **Atualização (17 dezembro):** a IA também completou os dois relatórios do grupo:
+  - **o que escrever:** fez a lista do que o enunciado pede no Relatório 1 (item 8), propôs a estrutura com um
+    ficheiro por parte e encurtou a Parte III de 5 para 2 páginas;
+  - **a matéria:** ligou cada decisão às notas (cap. 4, 1.1.2 e eq. 1.7, 5.1.7, 6.3, 1.4.2) e aos slides;
+  - **a Parte I e a introdução e conclusão:** escreveu-as a partir do código, do guião de defesa e do registo do João,
+    depois de voltar a medir os números nas imagens;
+  - **erros na proposta:** a `jkt` com 6,40 bpp (o valor é 6,39); e na Parte I a frase "a baboon é a imagem de 8 bits
+    que menos ganha com as diferenças", quando na tabela a us000029.7 ganha ainda menos (cerca de 0,5 bits).
+    Corrigido para "entre as imagens naturais, a baboon é a que ganha menos". Apanhado ao comparar o texto com a tabela;
+  - **Relatório 1 refeito:** com o limite de 12 páginas, mais completo, depois simplificado para só o que os itens 6 e
+    7 pedem; as figuras são só as que saem dos programas e scripts do projeto; manual testado num clone limpo;
+  - **limpeza do projeto:** o `exemplo_bloco.cpp`, a pasta `correcao/` e os ficheiros temporários de `bin/` foram
+    mudados para `IC_proj2_extra` (sem apagar); juntámos `make deps` e um `README.md` como no Projeto 1. Depois
+    disso, `make -B` sem avisos e os dois codecs a dar os mesmos resultados.
+- **Como verifiquei:** (a preencher depois de reler os dois relatórios)
+- **O que aprendi:** (a preencher)

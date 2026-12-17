@@ -1,5 +1,10 @@
-%% Conclusão (grupo), um ou dois parágrafos
-\chapter*{Conclusão}
-\addcontentsline{toc}{chapter}{Conclusão}
+%% Conclusão (grupo)
+\chapter{Limitações e conclusão}
 
-\afazer{o que conseguimos em cada parte e o que melhorávamos}
+\paragraph{Limitações.} O codec sem perdas perde muito nas Kodak, imagens com poucas cores, porque só olha para os vizinhos e não aproveita a repetição de cores; e testar todos os preditores torna a codificação mais lenta. O codec com perdas usa o mesmo passo em todas as frequências e um Golomb sem contexto entre blocos, e fica atrás do JPEG~2000 e do JPEG-XL. Nas comparações, os tempos da Parte~III foram medidos uma só vez, e não comparámos as Kodak nem as RAW de 16~bits com perdas.
+
+\paragraph{Conclusão.} As três partes ligam-se. A Parte~I mostrou que as diferenças entre vizinhos têm menos entropia do que os valores, e a Parte~II aproveitou isso com a previsão: o codec sem perdas fica perto do JPEG-LS, com a menor memória dos codecs de imagem que medimos. A Parte~I também mostrou os 6~dB por bit da quantização, e na Parte~III essa regra justificou o passo único e o mapeamento exponencial do \texttt{-q}. O codec com perdas fica ao nível do JPEG em PSNR, à frente dele com as opções por omissão, e abaixo do JPEG~2000 e do JPEG-XL. Em várias decisões a medição contrariou a nossa ideia inicial, como no 4:2:0 e no passo das imagens de 16~bits, e foi por medir que demos por isso.
+
+Como trabalho futuro, testaríamos uma paleta de cores no codec sem perdas para as imagens com poucas cores, e, no codec com perdas, passos diferentes por frequência e um $k$ do Golomb escolhido com os blocos vizinhos, sempre com a mesma comparação com o mesmo bpp.
+
+\paragraph{Contribuições.} João: Parte~I (\texttt{img\_hist}, \texttt{img\_quant}, \texttt{img\_cmp}) e a base comum dos codecs (leitura e escrita das imagens, bits, Golomb, cabeçalho e a primeira versão dos dois codecs). Francisco: Parte~II, com o estudo do codec sem perdas, as experiências das opções e a comparação com os outros codecs. António: Parte~III, com a cor, a DCT, a quantização e o \texttt{-q}, as experiências e a comparação com a família JPEG; organização dos relatórios.

@@ -5,7 +5,7 @@
 
 \section{Como usámos a IA}
 
-Na Parte~III usámos o Claude Code (modelo Claude Opus~5.5), com acesso ao repositório e ao terminal. Serviu para esclarecer a matéria antes de programar, para propor código em passos pequenos, para preparar e correr experiências e para rever o codec no fim. Também foi usado para escrever a primeira versão do texto dos relatórios, que depois revimos.
+Na Parte~III usámos o Claude Code (modelo Claude Opus~5.5), com acesso ao repositório e ao terminal. Serviu para esclarecer a matéria antes de programar, para propor código em passos pequenos, para preparar e correr experiências e para rever o codec no fim. Também nos deu uma proposta de texto para os relatórios, que depois mudámos à nossa maneira (capítulo~\ref{cap:rel}).
 
 Seguimos quase sempre o mesmo método. Antes de correr um teste escrevíamos o resultado que esperávamos, e só depois víamos o que dava. Quando os dois não batiam certo, era preciso perceber porquê. Os casos seguintes são os que mais nos ensinaram.
 
@@ -15,7 +15,7 @@ Seguimos quase sempre o mesmo método. Antes de correr um teste escrevíamos o r
 
 \paragraph{Uma citação errada.} Pedimos à IA melhorias para o codec com base em artigos. Uma delas vinha com um ganho de 1,5~dB, atribuído a um artigo do arXiv. Quando pedimos os artigos originais, vimos que esse número não era de lá. A IA corrigiu e nós não usámos o valor. Aprendemos a confirmar sempre a fonte, porque uma resposta errada da IA é escrita com a mesma confiança do que uma certa.
 
-\paragraph{4:2:0.} A IA propôs guardar a cor com metade das linhas e das colunas, e esperávamos um ganho grande com poucos bits. O código estava certo, e os testes com valores calculados à mão confirmaram-no. A ideia é que não: com o mesmo bpp, na airplane perdemos até 6,76~dB. Ficou desligado. Aprendemos que o código pode estar certo e a decisão estar errada, e que só a experiência separa as duas coisas.
+\paragraph{4:2:0.} A IA propôs guardar a cor com metade das linhas e das colunas, e esperávamos um ganho grande com poucos bits. O código estava certo, e os testes com valores calculados à mão confirmaram-no. A ideia é que não: com o mesmo bpp, na airplane perdemos até 6,76~dB. A razão é que o JPEG usa o 4:2:0 porque o olho quase não nota a perda de cor, mas a PSNR nota. Ficou desligado. Aprendemos que o código pode estar certo e a decisão estar errada, e que só a experiência separa as duas coisas.
 
 \paragraph{Velocidade.} O codificador demorava 0,57~s na lena a cores, muito mais do que o JPEG. Pensámos que era do disco, mas o tempo era o mesmo noutra pasta. A causa estava no código que a própria IA tinha proposto, que calculava os mesmos 64~cossenos em cada DCT. A solução foi guardá-los numa tabela: o tempo desceu para 0,022~s e o ficheiro ficou igual. O primeiro código passava em todos os testes, mas os testes não mediam o tempo.
 

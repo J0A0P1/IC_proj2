@@ -1,11 +1,18 @@
-%% Parte I (João), cerca de 1 página e meia
+%% Parte I do Relatório 2 (João). Fonte: registo-ia-joao.md
 \chapter{Parte I: análise e quantização de imagens}
 
 \section{Como usámos a IA}
-\afazer{ferramenta e para que serviu}
+
+Na Parte~I usámos o Claude Code, primeiro para propor o desenho do projeto e a divisão do grupo, e depois para escrever os três programas, os testes e um guião de defesa. A base comum dos codecs (leitura das imagens, escrita de bits, Golomb e o esqueleto dos dois codecs) também nasceu nesta fase.
 
 \section{Casos}
-\afazer{em cada caso: qual era o problema, o que propôs a IA, como verificámos, se estava certo, o que mudámos e o que aprendemos}
+
+\paragraph{Uma solução demasiado complexa.} A primeira proposta da IA era um codec ao estilo do JPEG-LS, com 365 contextos, correção do erro de previsão e codificação aritmética. Funcionava e comprimia bem (11,50~bpp nas Kodak), mas no trabalho anterior não tínhamos conseguido defender código deste tipo. Pedimos uma versão simples, com os métodos das notas: escrita bit a bit, Golomb com $m = 2^k$ e os preditores do JPEG sem perdas. A versão simples fica cerca de 5\,\% pior (12,12~bpp), um preço que aceitámos para a conseguir explicar.
+
+\paragraph{Erros apanhados pelas medições.} A IA errou em vários pontos, e todos foram encontrados porque havia números para conferir. O mais importante foi a regra do $k$ do Golomb, que dava um valor uma unidade acima do melhor. Faz sentido que se notasse nas medições: com o $k$ errado cada código fica maior, e ao corrigir a regra a Kodak passou de 12,99 para 12,37~bpp. A orientação das imagens RAW estava trocada (o nome é canais~$\times$~linhas~$\times$~colunas), e uma expressão regular saltava alguns ficheiros RAW. Também a documentação dizia 49 imagens quando eram 46.
+
+\paragraph{Os três programas.} Pedimos a Parte~I completa. A IA propôs histogramas com um contador por valor e desenho em SVG, a quantização uniforme das notas (secção~1.1.2) com o nível no meio da célula, e a PSNR calculada com o máximo do original. Para verificar, foram usados 39 casos com valores calculados à mão e as mesmas contas refeitas em Python nas 46 imagens, sem diferenças, e os gráficos de 8 e 16~bits foram abertos e vistos. Estas verificações foram corridas pela IA, por isso o passo seguinte foi rever o código e os resultados até os conseguir explicar.
 
 \section{Avaliação crítica}
-\afazer{onde ajudou e onde falhou}
+
+Em primeiro lugar, a IA foi útil para pôr de pé muito depressa uma base que funcionava, já com testes. Em segundo lugar, o risco foi o contrário do que esperávamos: a primeira proposta era boa demais para a conseguirmos defender. Por fim, os erros que fez (a regra do $k$, a orientação das RAW) só se viram porque havia números para conferir. Concluímos que temos de pedir soluções simples, comparar sempre com números antes de aceitar uma técnica mais complexa e não confiar numa regra só porque parece certa.
